@@ -3,7 +3,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -18,22 +17,18 @@ body {
 
 body {
   min-height: 100%;
-  font-family: var(--mono);
-  font-weight: 400;
+  font-family: var(--grotesk);
+  font-weight: 500;
   text-rendering: optimizeLegibility;
-}
-
-body.is-loading {
-  overflow: hidden;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
 ::selection {
-  background: rgba(255, 75, 75, 0.28);
-  color: #fff;
+  background: var(--salmon);
+  color: var(--ink);
 }
 
-button,
-input {
+button {
   font: inherit;
   color: inherit;
 }
@@ -48,259 +43,44 @@ a {
   outline-offset: 3px;
 }
 
-.site {
-  position: relative;
-}
-
-/* No z-index here: main must not form a stacking context, so the shelf (z 3) can sit above the
-   laptop canvas (z 2) when it is seen through the display. */
-main {
-  position: relative;
-}
-
-.engine {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.engine canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.spectrum {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: conic-gradient(
-    #ff4b4b,
-    #ff7a3c,
-    #f2c14e,
-    #3ddc97,
-    #3ec6ff,
-    #4d6bff,
-    #b46bff,
-    #ff4b4b
-  );
-  -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%);
-  mask: radial-gradient(circle, transparent 62%, #000 64%);
-  animation: spin 22s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 6;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  padding: calc(var(--sat) + 0.35rem) max(1.15rem, var(--sar)) 0.45rem max(1.15rem, var(--sal));
-  color: var(--fg);
-}
-
-.topbar.is-light {
-  color: var(--ink);
-}
-
-.topbar a {
-  text-decoration: none;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.topbar .brand {
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  text-transform: none;
-}
-
-.topbar nav {
-  display: flex;
-  gap: 1.15rem;
-  align-items: center;
-}
-
-.progress {
+.sr-only {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--red);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-.loader {
-  --loader-accent: #1f706b;
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--fg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10vh max(7vw, var(--sar)) calc(10vh + var(--sab)) max(7vw, var(--sal));
-}
-
-.loader-mark {
-  margin: 0;
-  font-weight: 600;
-  font-size: clamp(3.2rem, 8vw, 6.4rem);
-  letter-spacing: -0.055em;
-  line-height: 0.9;
-  transform-origin: left center;
-}
-
-.loader-mark span {
-  color: var(--red);
-}
-
-/* Name rises letter by letter from a masked baseline; a teal curtain then sweeps
-   over and lifts away while the name lands on the laptop screen. */
-.loader-curtain {
-  position: absolute;
-  inset: 0;
-  background: var(--loader-accent);
-  transform: translateY(100%);
-}
-
-.loader-name {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  /* One monospace cell, like the space in the laptop screen's "Dev Vyas" it lands on. */
-  gap: 1ch;
-  margin: 0;
-  font-size: clamp(3.2rem, 13vw, 9rem);
-  line-height: 1.12;
-  white-space: nowrap;
-  transform-origin: 0 0;
-}
-
-/* Clip only the bottom edge, so tilted italic glyphs aren't cut at the sides. */
-.loader-word {
-  display: inline-flex;
-  clip-path: inset(-40% -25% 0 -25%);
-}
-
-.loader-name {
-  font-family: var(--display);
-  font-weight: 600;
-}
-
-.loader-char,
-.loader-dot {
-  display: inline-block;
-  transform: translateY(110%);
-}
-
-.loader-dot {
-  /* A monospace full stop sits mid-cell; tuck it against the last letter. */
-  margin-left: -0.16em;
-  color: var(--loader-accent);
-}
-
-.loader-meta {
-  position: absolute;
-  left: max(7vw, var(--sal));
-  right: max(7vw, var(--sar));
-  bottom: calc(6vh + var(--sab));
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.8rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  opacity: 0;
-}
-
-/* Footer hairline that fills with the model download. */
-.loader-rule {
-  position: absolute;
-  inset: 0 0 auto;
+  width: 1px;
   height: 1px;
-  background: var(--line);
-}
-
-.loader-rule::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--fg);
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left center;
-  transition: transform 240ms ease-out;
-}
-
-.loader-count {
-  color: var(--fg);
-  font-variant-numeric: tabular-nums;
-}
-
-.loader-lead {
-  margin: 0.8rem 0 1.2rem;
-  color: var(--muted);
-  font-size: 1.15rem;
-}
-
-.loader ol {
-  display: flex;
-  gap: 1.4rem;
-  list-style: none;
-  margin: 0;
+  margin: -1px;
   padding: 0;
-  font-family: var(--mono);
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The lights switch, set like a catalogue label. */
+.lights {
+  position: fixed;
+  top: max(1.1rem, calc(var(--sat) + 0.6rem));
+  right: max(1.1rem, calc(var(--sar) + 0.6rem));
+  z-index: 31;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--cream);
+  border-radius: 2px;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--grotesk);
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  cursor: pointer;
 }
 
-.loader-step.is-on {
-  color: var(--fg);
+.lights:hover {
+  background: var(--blue);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .spectrum {
-    animation: none;
-  }
-
-  .loader-char,
-  .loader-dot {
-    transform: none;
-  }
-
-  .loader-meta {
-    opacity: 1;
-  }
+:root[data-background='dark'] .lights {
+  background: var(--cream);
+  color: var(--navy);
+  border-color: var(--navy);
 }

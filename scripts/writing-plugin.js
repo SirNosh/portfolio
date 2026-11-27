@@ -3,7 +3,7 @@ import path from 'path'
 import { Marked } from 'marked'
 
 // Renders writing/<slug>/index.md into standalone pages at <base>writing/<slug>/, styled like the
-// site but without the React/Three bundle, and exposes post metadata as `virtual:writings`.
+// site but without the React bundle, and exposes post metadata as `virtual:writings`.
 
 const SITE = 'https://sirnosh.github.io'
 const VIRTUAL = 'virtual:writings'
@@ -95,9 +95,9 @@ function renderBody(markdown, dir) {
     .replace(/<\/table>/g, '</table></div>')
 }
 
-const THEME_INIT = `(function(){var t;try{t=localStorage.getItem('portfolio-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.background=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#0f0e0d':'#e4dfd7'})()`
+const THEME_INIT = `(function(){var t;try{t=localStorage.getItem('portfolio-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.background=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#03111e':'#f4e7d6'})()`
 
-const THEME_TOGGLE = `document.querySelector('.post-toggle').addEventListener('click',function(){var r=document.documentElement,t=r.dataset.background==='dark'?'light':'dark';r.dataset.background=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#0f0e0d':'#e4dfd7';try{localStorage.setItem('portfolio-theme',t)}catch(e){}})`
+const THEME_TOGGLE = `document.querySelector('.post-toggle').addEventListener('click',function(){var r=document.documentElement,t=r.dataset.background==='dark'?'light':'dark';r.dataset.background=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#03111e':'#f4e7d6';try{localStorage.setItem('portfolio-theme',t)}catch(e){}})`
 
 function renderPage(post, base, css) {
   const url = `${SITE}${post.url}`
@@ -111,7 +111,7 @@ function renderPage(post, base, css) {
   <title>${escape(post.title)} · Dev Vyas</title>
   <meta name="description" content="${escape(post.summary)}" />
   <link rel="canonical" href="${url}" />
-  <meta name="theme-color" content="#e4dfd7" />
+  <meta name="theme-color" content="#f4e7d6" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Dev Vyas" />
   <meta property="og:title" content="${escape(post.title)}" />
@@ -126,11 +126,11 @@ function renderPage(post, base, css) {
   <script>${THEME_INIT}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;125,800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>${css}</style>
 </head>
 <body>
-  <div class="field" aria-hidden="true"><div class="field-studio is-light"></div><div class="field-studio is-dark"></div><div class="field-grain"></div></div>
+  <div class="film" aria-hidden="true"><div class="film-grain"></div><div class="film-copy"></div></div>
   <header class="post-bar">
     <a class="post-home" href="${base}">&larr; Dev Vyas</a>
     <button class="post-toggle" type="button" aria-label="Toggle dark background">
@@ -158,7 +158,7 @@ export default function writingPlugin() {
   let base
   let outDir
   let building = false
-  const styles = () => ['tokens.css', 'motion.css', 'post.css']
+  const styles = () => ['tokens.css', 'film.css', 'post.css']
     .map((file) => fs.readFileSync(path.join(root, 'src/styles', file), 'utf8'))
     .join('\n')
     .replace(/url\("\/assets\//g, `url("${base}assets/`)

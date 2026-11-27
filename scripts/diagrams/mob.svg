@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1400" viewBox="0 0 1100 1400">
+  <!-- Stop 04: the learned router struck out, a stateless auction in its place, experts bidding on
+       competence and forgetting cost; then the reported Split-MNIST averages, bars to scale. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 0 0 L 12 6 L 0 12 Z" fill="#000" /></marker>
+    <pattern id="tone" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#000" /></pattern>
+  </defs>
+  <style>
+    text { font-family: 'Courier New', monospace; font-weight: bold; fill: #000; }
+    .title { font-size: 50px; letter-spacing: 3px; text-anchor: middle; }
+    .t { font-size: 30px; text-anchor: middle; }
+    .s { font-size: 24px; text-anchor: middle; }
+    .row { font-size: 28px; }
+  </style>
+  <rect width="1100" height="1400" fill="#fff" />
+
+  <text x="550" y="110" class="title">MIXTURE OF BIDDERS</text>
+  <line x1="70" y1="140" x2="1030" y2="140" stroke="#000" stroke-width="5" />
+  <line x1="70" y1="152" x2="1030" y2="152" stroke="#000" stroke-width="1.5" />
+
+  <!-- Struck out. -->
+  <rect x="330" y="200" width="440" height="90" fill="#fff" stroke="#000" stroke-width="4" />
+  <text x="550" y="256" class="t">LEARNED ROUTER</text>
+  <line x1="300" y1="248" x2="800" y2="248" stroke="#000" stroke-width="4" />
+  <text x="830" y="256" class="s" style="text-anchor:start">REPLACED</text>
+
+  <!-- The auction. -->
+  <rect x="250" y="370" width="600" height="120" fill="#fff" stroke="#000" stroke-width="6" />
+  <rect x="262" y="382" width="576" height="96" fill="none" stroke="#000" stroke-width="1.5" />
+  <text x="550" y="424" class="t">STATELESS AUCTION</text>
+  <g transform="translate(775 425) rotate(-35)">
+    <line x1="0" y1="0" x2="0" y2="52" stroke="#000" stroke-width="7" />
+    <rect x="-30" y="-13" width="60" height="26" rx="4" fill="#000" />
+    <rect x="-36" y="-17" width="9" height="34" fill="#000" /><rect x="27" y="-17" width="9" height="34" fill="#000" />
+  </g>
+
+  <!-- Bidders. -->
+  <g stroke="#000" stroke-width="4" fill="#fff">
+    <rect x="70" y="620" width="200" height="90" /><rect x="320" y="620" width="200" height="90" />
+    <rect x="580" y="620" width="200" height="90" /><rect x="830" y="620" width="200" height="90" />
+  </g>
+  <text x="170" y="676" class="t">E1</text><text x="420" y="676" class="t">E2</text><text x="680" y="676" class="t">E3</text><text x="930" y="676" class="t">E4</text>
+  <g stroke="#000" stroke-width="4">
+    <line x1="170" y1="612" x2="330" y2="500" marker-end="url(#arrow)" /><line x1="420" y1="612" x2="480" y2="500" marker-end="url(#arrow)" />
+    <line x1="680" y1="612" x2="620" y2="500" marker-end="url(#arrow)" /><line x1="930" y1="612" x2="770" y2="500" marker-end="url(#arrow)" />
+  </g>
+  <text x="110" y="600" class="s">BID</text><text x="370" y="600" class="s">BID</text><text x="735" y="600" class="s">BID</text><text x="985" y="600" class="s">BID</text>
+  <text x="550" y="770" class="s">BIDS BY COMPETENCE AND FORGETTING COST</text>
+
+  <!-- Results, as reported: bars to scale over 0–100%. -->
+  <line x1="70" y1="830" x2="1030" y2="830" stroke="#000" stroke-width="2" />
+  <text x="70" y="890" class="row">SPLIT-MNIST, AVERAGE ACCURACY</text>
+  <g font-size="22">
+    <line x1="420" y1="930" x2="420" y2="1240" stroke="#000" stroke-width="2.5" />
+    <line x1="420" y1="1240" x2="1020" y2="1240" stroke="#000" stroke-width="2.5" />
+    <line x1="720" y1="1240" x2="720" y2="1252" stroke="#000" stroke-width="2.5" /><line x1="1020" y1="1240" x2="1020" y2="1252" stroke="#000" stroke-width="2.5" />
+    <text x="420" y="1282" text-anchor="middle">0</text><text x="720" y="1282" text-anchor="middle">50</text><text x="1020" y="1282" text-anchor="middle">100%</text>
+  </g>
+  <text x="70" y="1000" class="row">MoB</text>
+  <rect x="420" y="960" width="532.6" height="62" fill="#000" />
+  <text x="70" y="1100" class="row">MONOLITHIC EWC</text>
+  <rect x="420" y="1060" width="167.8" height="62" fill="url(#tone)" stroke="#000" stroke-width="3" />
+  <text x="70" y="1200" class="row">GATED MoE</text>
+  <rect x="420" y="1160" width="117.2" height="62" fill="#fff" stroke="#000" stroke-width="3" />
+  <text x="940" y="1003" class="row" style="fill:#fff;text-anchor:end">88.77%</text>
+  <text x="604" y="1103" class="row">27.96%</text>
+  <text x="554" y="1203" class="row">19.54%</text>
+  <text x="550" y="1350" class="s">FIG. 4</text>
+</svg>

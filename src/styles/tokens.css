@@ -1,19 +1,61 @@
+/* The palette and type of the reference film. Both themes live here: writing pages inline this file
+   (scripts/writing-plugin.js), so the toggle works there too. */
 :root {
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
-  --header-block: calc(var(--sat) + 3.25rem);
-  --stage: 28svh;
-  --bg: #e4dfd7;
-  --fg: #302b26;
-  --muted: #7b7267;
-  --line: rgba(61, 50, 39, 0.16);
-  --red: #9b6544;
-  --ink: #252423;
-  --cream: #f3f0ea;
-  /* Display text (name, titles, headings) is Fira Code SemiBold; body text is Fira Code Regular. */
-  --display: "Fira Code", ui-monospace, monospace;
+
+  /* The ground the cards sit on, and text set directly on it. */
+  --bg: #f4e7d6;
+  --fg: #1c1a18;
+  --muted: #6f6253;
+  --line: rgba(28, 26, 24, 0.18);
+  --card: #ede4d7;
+  --red: #c85151;
+
+  /* Card stock: the same in both themes. */
+  --cream: #f4e7d6;
+  --ink: #1c1a18;
+  --blue: #081fae;
+  --salmon: #f5aca4;
+  --violet: #534586;
+  --brick: #c85151;
+  --label: #bf162b;
+  --cornflower: #3e69ab;
+  --navy: #03111e;
+
+  /* Grounds sampled from the reference frames. */
+  --gate: #06020f;
+  --page: #f5e8d7;
+  --ultramarine: #061fb0;
+  --red-card: #c65151;
+  --deep: #02101d;
+  --desktop: #3e6aa9;
+  --window: #f1f1e8;
+  --iris: #d27762;
+  --wash-violet: #726ecb;
+  --wash-pink: #d777ae;
+  --blush: #f3cbd9;
+  --lavender: rgba(166, 152, 226, 0.55);
+  /* Small type on the red card: navy itself is 4.27:1 there, this is 4.6:1. */
+  --on-red: #050510;
+
+  /* Wide capitals for titles (Archivo at 125% width), Archivo at normal width for labels and a
+     little wider for reading, bold italic Courier for catalogue notes. Fira Code is the posts'. */
+  --wide: "Archivo", "Arial Black", sans-serif;
+  --grotesk: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --note: "Courier Prime", "Courier New", monospace;
   --mono: "Fira Code", ui-monospace, monospace;
+  --display: var(--mono);
   color-scheme: light;
+}
+
+:root[data-background='dark'] {
+  --bg: #03111e;
+  --fg: #f4e7d6;
+  --muted: #9aa7b3;
+  --line: rgba(244, 231, 214, 0.22);
+  --card: #0b1d2e;
+  color-scheme: dark;
 }

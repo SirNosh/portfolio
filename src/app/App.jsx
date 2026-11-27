@@ -1,38 +1,23 @@
-import { useCallback, useEffect, useState } from 'react'
-import { bindSprings } from '../animation/springs'
-import { bindTravel } from '../animation/travel'
-import Engine from '../components/Engine/Engine'
-import Loader from '../components/Loader/Loader'
-import Shelf from '../components/Shelf/Shelf'
+import { useEffect, useRef, useState } from 'react'
+import { useReel } from '../lib/film'
+import Research from '../scenes/Research'
+import Title from '../scenes/Title'
 
 export default function App() {
-  const [booting, setBooting] = useState(true)
+  const reel = useRef(null)
+  useReel(reel)
   const [darkBackground, setDarkBackground] = useState(() => document.documentElement.dataset.background === 'dark')
-  const finish = useCallback(() => setBooting(false), [])
 
   useEffect(() => {
     document.documentElement.dataset.background = darkBackground ? 'dark' : 'light'
-    document.querySelector('meta[name="theme-color"]').content = darkBackground ? '#0f0e0d' : '#e4dfd7'
+    document.querySelector('meta[name="theme-color"]').content = darkBackground ? '#03111e' : '#f4e7d6'
   }, [darkBackground])
 
-  useEffect(() => {
-    const root = document.getElementById('top')
-    const stopSprings = bindSprings(root)
-    const stopTravel = bindTravel(root)
-    return () => {
-      stopSprings()
-      stopTravel()
-    }
-  }, [])
-
   return (
-    <div id="top" className="site">
+    <div className="site">
       <button
-        className="background-toggle"
+        className="lights"
         type="button"
-        aria-label="Black background"
-        aria-pressed={darkBackground}
-        title={darkBackground ? 'Switch to light background' : 'Switch to black background'}
         onClick={() => {
           try {
             localStorage.setItem('portfolio-theme', darkBackground ? 'light' : 'dark')
@@ -42,28 +27,29 @@ export default function App() {
           setDarkBackground(!darkBackground)
         }}
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-          {darkBackground ? (
-            <>
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-            </>
-          ) : (
-            <path d="M20.2 15.5A8.7 8.7 0 0 1 8.5 3.8 8.7 8.7 0 1 0 20.2 15.5Z" />
-          )}
-        </svg>
+        {darkBackground ? 'Lights on' : 'Lights off'}
+        <span className="sr-only">{darkBackground ? ' (light background)' : ' (dark background)'}</span>
       </button>
-      <div className="field" aria-hidden="true">
-        <div className="field-studio is-light" />
-        <div className="field-studio is-dark" />
-        <div className="field-grain" />
-      </div>
-      <main id="scroll-root">
-        <section id="between" className="reel" aria-label="Introduction" />
-        <Shelf />
+      <main ref={reel} className="reel">
+        <Title />
+        <Research />
       </main>
-      <Engine />
-      {booting ? <Loader onFinish={finish} /> : null}
+      <div className="film" aria-hidden="true">
+        <div className="film-grain" />
+        <div className="film-copy" />
+      </div>
+      {/* Crunch: blurred, then sharpened back past where it was (the reference's blur 2 → unsharp
+          445). Rough: paper edges torn rather than cut. */}
+      <svg className="film-defs" aria-hidden="true" focusable="false">
+        <filter id="crunch" x="-5%" y="-10%" width="110%" height="120%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur stdDeviation="0.6" />
+          <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" />
+        </filter>
+        <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="4" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
     </div>
   )
 }

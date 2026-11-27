@@ -1,0 +1,97 @@
+/* The film stock over everything: 16mm grain and photocopy speckle, both stepped at 12 fps on the
+   compositor (transform only). */
+.film {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.film-grain,
+.film-copy {
+  position: absolute;
+  inset: -50%;
+  will-change: transform;
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.13;
+  mix-blend-mode: multiply;
+  animation: film-shake 0.5s steps(1) infinite;
+}
+
+/* Photocopy speckle: sparse dark flecks, like a scanned sheet laid over the frame. */
+.film-copy {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 1 1 1 1 1'/%3E%3CfeFuncG type='discrete' tableValues='0 1 1 1 1 1'/%3E%3CfeFuncB type='discrete' tableValues='0 1 1 1 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-size: 420px 420px;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  animation: film-shake 0.5s steps(1) infinite reverse;
+}
+
+:root[data-background='dark'] .film-grain,
+:root[data-background='dark'] .film-copy {
+  mix-blend-mode: screen;
+  filter: invert(1);
+}
+
+:root[data-background='dark'] .film-grain {
+  opacity: 0.08;
+}
+
+/* Six positions per half second: 12 fps. */
+@keyframes film-shake {
+  0% { transform: translate3d(0, 0, 0); }
+  16.6% { transform: translate3d(-3.1%, 1.7%, 0); }
+  33.3% { transform: translate3d(2.4%, -2.9%, 0); }
+  50% { transform: translate3d(-1.2%, 3.3%, 0); }
+  66.6% { transform: translate3d(3.6%, 0.8%, 0); }
+  83.3% { transform: translate3d(-2.7%, -1.9%, 0); }
+}
+
+/* Weave, jitter and push use the individual translate, rotate and scale properties, so they
+   stack on the reel's cuts and builds (which set transform) instead of fighting them. */
+
+/* Gate weave: the whole frame shifts a pixel or two from pose to pose, as film does in the gate. */
+@keyframes weave {
+  0% { translate: 0 0; }
+  16.6% { translate: 1.5px -1px; }
+  33.3% { translate: -1px 1.5px; }
+  50% { translate: 1.2px 0.6px; }
+  66.6% { translate: -1.4px -1.2px; }
+  83.3% { translate: 0.6px 1.3px; }
+}
+
+/* Images jitter a little more than the frame: they were moved by hand, frame by frame. */
+@keyframes jitter {
+  0% { translate: 0 0; rotate: 0deg; }
+  16.6% { translate: 0.8px -0.6px; rotate: 0.08deg; }
+  33.3% { translate: -0.6px 0.7px; rotate: -0.06deg; }
+  50% { translate: 0.5px 0.5px; rotate: 0.05deg; }
+  66.6% { translate: -0.7px -0.4px; rotate: -0.08deg; }
+  83.3% { translate: 0.4px 0.8px; rotate: 0.04deg; }
+}
+
+/* Slow push-in, 12 frames a second: 16 s = 192 frames. */
+@keyframes push {
+  from { scale: 1; }
+  to { scale: 1.06; }
+}
+
+
+.film-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .film-copy {
+    animation: none;
+  }
+}

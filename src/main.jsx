@@ -2,10 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/tokens.css'
 import './styles/global.css'
-import './styles/typography.css'
-import './styles/film.css'
-import './styles/shots.css'
-import './styles/scenes.css'
+import './styles/stage.css'
 import App from './app/App.jsx'
 
 createRoot(document.getElementById('root')).render(

@@ -46,23 +46,18 @@ function loadPosts(root, base) {
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
-// The figures switch palette with the OS colour scheme; the site has its own toggle, so each
-// figure ships as a light and a dark file and the page shows the one matching the toggle.
-export function themeVariants(svg) {
+// The figures switch palette with the OS colour scheme; the pages are light only, so each figure
+// ships with its dark rules taken out.
+export function lightOnly(svg) {
   const start = svg.indexOf(DARK_QUERY)
-  if (start < 0) return { light: svg, dark: svg }
-  const open = svg.indexOf('{', start)
+  if (start < 0) return svg
   let depth = 0
-  let end = open
+  let end = svg.indexOf('{', start)
   for (; end < svg.length; end += 1) {
     if (svg[end] === '{') depth += 1
     else if (svg[end] === '}' && (depth -= 1) === 0) break
   }
-  const light = svg.slice(0, start) + svg.slice(end + 1)
-  const close = light.indexOf('</style>', start)
-  // Appended last in the same <style>, the dark rules win over the base rules they mirror.
-  const dark = light.slice(0, close) + svg.slice(open + 1, end) + light.slice(close)
-  return { light, dark }
+  return svg.slice(0, start) + svg.slice(end + 1)
 }
 
 // Width/height from the SVG root reserve each figure's space before its lazy load.
@@ -83,10 +78,9 @@ function renderBody(markdown, dir) {
       paragraph({ tokens }) {
         if (tokens.length !== 1 || tokens[0].type !== 'image' || !/^images\/.+\.svg$/.test(tokens[0].href)) return false
         const { href, text } = tokens[0]
-        const dark = href.replace(/\.svg$/, '.dark.svg')
         const size = svgSize(path.join(dir, href))
-        const img = (src, theme) => `<a class="fig-${theme}" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${escape(text)}"${size} loading="lazy" decoding="async" /></a>`
-        return `<figure class="figure"><div class="figure-scroll">${img(href, 'light')}${img(dark, 'dark')}</div></figure>\n`
+        const img = `<a href="${href}" target="_blank" rel="noopener"><img src="${href}" alt="${escape(text)}"${size} loading="lazy" decoding="async" /></a>`
+        return `<figure class="figure"><div class="figure-scroll">${img}</div></figure>\n`
       },
     },
   })
@@ -94,10 +88,6 @@ function renderBody(markdown, dir) {
     .replace(/<table>/g, '<div class="table-wrap"><table>')
     .replace(/<\/table>/g, '</table></div>')
 }
-
-const THEME_INIT = `(function(){var t;try{t=localStorage.getItem('portfolio-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.background=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#03111e':'#f4e7d6'})()`
-
-const THEME_TOGGLE = `document.querySelector('.post-toggle').addEventListener('click',function(){var r=document.documentElement,t=r.dataset.background==='dark'?'light':'dark';r.dataset.background=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#03111e':'#f4e7d6';try{localStorage.setItem('portfolio-theme',t)}catch(e){}})`
 
 function renderPage(post, base, css) {
   const url = `${SITE}${post.url}`
@@ -111,7 +101,7 @@ function renderPage(post, base, css) {
   <title>${escape(post.title)} · Dev Vyas</title>
   <meta name="description" content="${escape(post.summary)}" />
   <link rel="canonical" href="${url}" />
-  <meta name="theme-color" content="#f4e7d6" />
+  <meta name="theme-color" content="#f4ead5" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Dev Vyas" />
   <meta property="og:title" content="${escape(post.title)}" />
@@ -123,20 +113,15 @@ function renderPage(post, base, css) {
   <meta name="twitter:description" content="${escape(post.summary)}" />
   ${hasOg ? `<meta property="og:image" content="${image}" />\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />\n  <meta name="twitter:image" content="${image}" />` : ''}
   <link rel="icon" type="image/png" href="${base}nosh.png" />
-  <script>${THEME_INIT}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;125,800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Courier+Prime:wght@400;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   <style>${css}</style>
 </head>
 <body>
-  <div class="film" aria-hidden="true"><div class="film-grain"></div><div class="film-copy"></div></div>
   <header class="post-bar">
-    <a class="post-home" href="${base}">&larr; Dev Vyas</a>
-    <button class="post-toggle" type="button" aria-label="Toggle dark background">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.2 15.5A8.7 8.7 0 0 1 8.5 3.8 8.7 8.7 0 1 0 20.2 15.5Z" /></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
-    </button>
+    <a class="wordmark" href="${base}">Dev Vyas<span class="dot" aria-hidden="true"></span></a>
+    <span class="crumb" aria-hidden="true">## writing</span>
   </header>
   <main class="post">
     <article class="post-body">
@@ -144,10 +129,9 @@ ${renderBody(post.body, post.dir)}
     </article>
     <footer class="post-foot">
       <time datetime="${post.date}">Published ${post.dateLabel}</time>
-      <a href="${base}">&larr; Back to the portfolio</a>
+      <a href="${base}#writing">&larr; Back to the portfolio</a>
     </footer>
   </main>
-  <script>${THEME_TOGGLE}</script>
 </body>
 </html>
 `
@@ -158,15 +142,13 @@ export default function writingPlugin() {
   let base
   let outDir
   let building = false
-  const styles = () => ['tokens.css', 'film.css', 'post.css']
+  const styles = () => ['tokens.css', 'post.css']
     .map((file) => fs.readFileSync(path.join(root, 'src/styles', file), 'utf8'))
     .join('\n')
     .replace(/url\("\/assets\//g, `url("${base}assets/`)
   const figure = (post, name) => {
-    const dark = name.endsWith('.dark.svg')
-    const file = path.join(post.dir, 'images', dark ? name.replace(/\.dark\.svg$/, '.svg') : name)
-    if (!fs.existsSync(file)) return null
-    return themeVariants(fs.readFileSync(file, 'utf8'))[dark ? 'dark' : 'light']
+    const file = path.join(post.dir, 'images', name)
+    return fs.existsSync(file) ? lightOnly(fs.readFileSync(file, 'utf8')) : null
   }
 
   return {
@@ -216,9 +198,7 @@ export default function writingPlugin() {
         fs.mkdirSync(path.join(target, 'images'), { recursive: true })
         fs.writeFileSync(path.join(target, 'index.html'), renderPage(post, base, styles()))
         for (const name of fs.readdirSync(path.join(post.dir, 'images')).filter((file) => file.endsWith('.svg'))) {
-          const { light, dark } = themeVariants(fs.readFileSync(path.join(post.dir, 'images', name), 'utf8'))
-          fs.writeFileSync(path.join(target, 'images', name), light)
-          fs.writeFileSync(path.join(target, 'images', name.replace(/\.svg$/, '.dark.svg')), dark)
+          fs.writeFileSync(path.join(target, 'images', name), lightOnly(fs.readFileSync(path.join(post.dir, 'images', name), 'utf8')))
         }
         if (fs.existsSync(path.join(post.dir, 'og.png'))) fs.copyFileSync(path.join(post.dir, 'og.png'), path.join(target, 'og.png'))
       }

@@ -1,61 +1,29 @@
-/* The palette and type of the reference film. Both themes live here: writing pages inline this file
-   (scripts/writing-plugin.js), so the toggle works there too. */
+/* The stage's colours and type (src/styles/stage.css). Writing pages inline this file too
+   (scripts/writing-plugin.js). */
 :root {
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
 
-  /* The ground the cards sit on, and text set directly on it. */
-  --bg: #f4e7d6;
-  --fg: #1c1a18;
-  --muted: #6f6253;
-  --line: rgba(28, 26, 24, 0.18);
-  --card: #ede4d7;
-  --red: #c85151;
-
-  /* Card stock: the same in both themes. */
-  --cream: #f4e7d6;
-  --ink: #1c1a18;
-  --blue: #081fae;
-  --salmon: #f5aca4;
-  --violet: #534586;
-  --brick: #c85151;
-  --label: #bf162b;
-  --cornflower: #3e69ab;
-  --navy: #03111e;
-
-  /* Grounds sampled from the reference frames. */
-  --gate: #06020f;
-  --page: #f5e8d7;
-  --ultramarine: #061fb0;
-  --red-card: #c65151;
-  --deep: #02101d;
-  --desktop: #3e6aa9;
-  --window: #f1f1e8;
-  --iris: #d27762;
-  --wash-violet: #726ecb;
-  --wash-pink: #d777ae;
-  --blush: #f3cbd9;
-  --lavender: rgba(166, 152, 226, 0.55);
-  /* Small type on the red card: navy itself is 4.27:1 there, this is 4.6:1. */
-  --on-red: #050510;
-
-  /* Wide capitals for titles (Archivo at 125% width), Archivo at normal width for labels and a
-     little wider for reading, bold italic Courier for catalogue notes. Fira Code is the posts'. */
-  --wide: "Archivo", "Arial Black", sans-serif;
+  /* Archivo for titles and lines, Courier Prime for notes, Instrument Serif italic for emphasis. */
   --grotesk: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --note: "Courier Prime", "Courier New", monospace;
-  --mono: "Fira Code", ui-monospace, monospace;
-  --display: var(--mono);
-  color-scheme: light;
-}
+  --serif: "Instrument Serif", Georgia, serif;
 
-:root[data-background='dark'] {
-  --bg: #03111e;
-  --fg: #f4e7d6;
-  --muted: #9aa7b3;
-  --line: rgba(244, 231, 214, 0.22);
-  --card: #0b1d2e;
-  color-scheme: dark;
+  /* Flat wall and floor colours, ink for the lines set on them, and the teal token. */
+  --set-blush: #f2c3cf;
+  --set-ultramarine: #1d3bd0;
+  --set-butter: #f3db84;
+  --set-tomato: #de5236;
+  --set-cream: #f4ead5;
+  --set-lilac: #cbb8e6;
+  --set-sage: #9fbf98;
+  --set-mint: #bfe4d2;
+  --set-mustard: #e3b23c;
+  --set-night: #16151b;
+  --set-soot: #2b2731;
+  --set-ink: #17140f;
+  --token: #12a39a;
+  color-scheme: light;
 }

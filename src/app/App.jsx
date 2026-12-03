@@ -1,55 +1,107 @@
-import { useEffect, useRef, useState } from 'react'
-import { useReel } from '../lib/film'
-import Research from '../scenes/Research'
-import Title from '../scenes/Title'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import ExternalLink from '../components/ExternalLink/ExternalLink'
+import Scene from '../components/Scene/Scene'
+import { reducedMotion, useStage } from '../lib/film'
+import credits from './credits.json'
+import { scenes } from './script'
+
+const GLYPHS = '#/_.:-abcdefghijklmnopqrstuvwxyz0123456789'
+
+// Where the stage is, as a Markdown path; it scrambles into each new one.
+function Crumb({ text }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const element = ref.current
+    if (reducedMotion()) {
+      element.textContent = text
+      return undefined
+    }
+    let frame = 0
+    const since = performance.now()
+    const step = (now) => {
+      const settled = Math.floor(Math.min(1, (now - since) / 420) * text.length)
+      element.textContent = text.slice(0, settled) + [...text.slice(settled)]
+        .map((char) => (char === ' ' ? ' ' : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+        .join('')
+      if (settled < text.length) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [text])
+  return <span className="crumb" ref={ref} aria-hidden="true" />
+}
+
+// Every scene as a jump link, named by its crumb's last part ("### 1. recurrent computation"), then
+// where the pictures come from. A scene that carries on its chapter (the same crumb) isn't listed
+// again. A chapter link shuts the dialog before film.js jumps to it.
+function Index({ dialog }) {
+  const shut = (event) => {
+    if (event.target === dialog.current || event.target.closest('a[href^="#"]')) dialog.current.close()
+  }
+  return (
+    <dialog ref={dialog} className="index" aria-label="Index" onClick={shut}>
+      <form method="dialog">
+        <button className="index-close" type="submit">close</button>
+      </form>
+      <nav aria-label="Chapters">
+        <ol>
+          {scenes.map((scene, index) => {
+            if (index && scene.crumb === scenes[index - 1].crumb) return null
+            const label = scene.crumb.split('/').pop().trim() || scene.title
+            return (
+              <Fragment key={scene.id}>
+                {scene.chapter && <li data-level="2"><a href={`#${scene.id}`}>{scene.crumb.split('/')[0].trim()}</a></li>}
+                <li data-level={label.match(/^#*/)[0].length}>
+                  <a href={`#${scene.id}`}>{label}</a>
+                </li>
+              </Fragment>
+            )
+          })}
+        </ol>
+      </nav>
+      <section className="credits" aria-label="Picture credits">
+        <p>Pictures from The Met’s Open Access collection, in the public domain:</p>
+        <ul>
+          {credits.map((credit) => (
+            <li key={credit.id}>
+              <ExternalLink href={credit.url}>{credit.title}</ExternalLink>
+              {[credit.artist, credit.date].filter(Boolean).map((part) => `, ${part}`).join('')}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </dialog>
+  )
+}
 
 export default function App() {
-  const reel = useRef(null)
-  useReel(reel)
-  const [darkBackground, setDarkBackground] = useState(() => document.documentElement.dataset.background === 'dark')
-
-  useEffect(() => {
-    document.documentElement.dataset.background = darkBackground ? 'dark' : 'light'
-    document.querySelector('meta[name="theme-color"]').content = darkBackground ? '#03111e' : '#f4e7d6'
-  }, [darkBackground])
+  const stage = useRef(null)
+  const index = useRef(null)
+  const [active, setActive] = useState(0)
+  const [dark, setDark] = useState(false)
+  const onScene = useCallback((scene, isDark) => {
+    setActive(scene)
+    setDark(isDark)
+  }, [])
+  useStage(stage, scenes, onScene)
 
   return (
-    <div className="site">
-      <button
-        className="lights"
-        type="button"
-        onClick={() => {
-          try {
-            localStorage.setItem('portfolio-theme', darkBackground ? 'light' : 'dark')
-          } catch {
-            // Storage blocked: the toggle still works for this page.
-          }
-          setDarkBackground(!darkBackground)
-        }}
-      >
-        {darkBackground ? 'Lights on' : 'Lights off'}
-        <span className="sr-only">{darkBackground ? ' (light background)' : ' (dark background)'}</span>
-      </button>
-      <main ref={reel} className="reel">
-        <Title />
-        <Research />
+    <div className="site" style={{ '--grain': `url(${import.meta.env.BASE_URL}assets/cast/grain.png)` }}>
+      <header className="topbar" data-dark={dark || undefined}>
+        <a className="wordmark" href={`#${scenes[0].id}`}>
+          Dev Vyas<span className="dot" aria-hidden="true" />
+        </a>
+        <Crumb text={scenes[active].crumb} />
+        <button className="index-open" type="button" onClick={() => index.current.showModal()}>
+          index <span aria-hidden="true">≡</span>
+        </button>
+      </header>
+      <Index dialog={index} />
+      <main ref={stage} className="stage">
+        {scenes.map((scene) => <Scene key={scene.id} scene={scene} />)}
+        <div className="token" aria-hidden="true"><i /></div>
       </main>
-      <div className="film" aria-hidden="true">
-        <div className="film-grain" />
-        <div className="film-copy" />
-      </div>
-      {/* Crunch: blurred, then sharpened back past where it was (the reference's blur 2 → unsharp
-          445). Rough: paper edges torn rather than cut. */}
-      <svg className="film-defs" aria-hidden="true" focusable="false">
-        <filter id="crunch" x="-5%" y="-10%" width="110%" height="120%" colorInterpolationFilters="sRGB">
-          <feGaussianBlur stdDeviation="0.6" />
-          <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" />
-        </filter>
-        <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="4" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
+      <p className="scroll-pill" aria-hidden="true" data-hidden={active > 0}><span>scroll</span></p>
     </div>
   )
 }

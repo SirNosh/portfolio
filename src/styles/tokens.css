@@ -11,12 +11,11 @@
   --sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --mono: "Space Mono", ui-monospace, Consolas, monospace;
 
-  /* A navy-black ground, cream text, a dimmer cream for what's secondary (6.9:1), the red-orange of
-     halation for underlines (5.6:1), and the teal full stop. */
+  /* A navy-black ground, cream text and underlines, a dimmer cream for what's secondary (6.9:1), and
+     the teal full stop. */
   --ground: #101216;
   --text: #ece6da;
   --dim: #a29c92;
-  --glow: #ff4b2b;
   --token: #12a39a;
   color-scheme: dark;
 }

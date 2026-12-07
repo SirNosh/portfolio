@@ -14,7 +14,7 @@
 
 a {
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--glow);
+  text-decoration-color: var(--text);
   text-underline-offset: 0.2em;
   transition: text-decoration-thickness 200ms var(--ease);
 }

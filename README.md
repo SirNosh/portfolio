@@ -32,7 +32,7 @@ Type: two families. Space Grotesk for every word (bold caps for the name and tit
 
 ## Publishing a post
 
-Posts are published on Substack (https://sirnosh.substack.com). To list one on the page, add a row to the writing section in `src/app/script.js`: its title, a one-line summary and its link.
+Posts are published on Substack (https://sirnosh.substack.com). To list one on the page, add a featured row to the writing section in `src/app/script.js`: its title, date and status, a short line (no pictures in posts), a one-sentence summary and its link.
 
 ## Development
 

@@ -342,11 +342,14 @@ export const sections = [
     number: '07',
     title: 'Writing [typewriter]',
     // Posts live on Substack now (sirnosh.substack.com).
-    index: [
+    rows: [
       {
         name: 'Don’t Touch Page One',
-        what: 'How AI coding agents stay cheap by never editing what they’ve already sent.',
-        links: [['read', 'https://sirnosh.substack.com/p/dont-touch-page-one']],
+        when: 'Oct 2026',
+        status: 'published, Substack',
+        line: 'An agent re-sends everything. The cache makes it cheap.',
+        what: 'How AI coding agents stay cheap by never editing what they’ve already sent: prompt caching in opencode, pi, Codex CLI and DeepSeek Harness, read from their source code.',
+        links: [['Read', 'https://sirnosh.substack.com/p/dont-touch-page-one']],
       },
     ],
   },

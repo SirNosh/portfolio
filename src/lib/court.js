@@ -11,7 +11,7 @@ const SEAM = 1.1 // the seam is where p.z = SEAM (p.x² − p.y²) on the unit b
 const DEPTH = 30 // the camera's distance from the ball, in ball radii (about a metre)
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-const scene = { born: null, motion: null, impacts: [], still: 0 }
+const scene = { born: null, motion: null, impacts: [], still: 0, ready: 0 }
 const views = new Set()
 let loop = 0
 let last = 0
@@ -110,7 +110,12 @@ function start(now) {
   scene.born = now
   // From 11 radii up, above the frame on a laptop or a phone.
   move({ ...flight(now / 1000 + 0.6, 11, 0, 0.58), from: 'sky', twirl: 0 })
+  scene.ready = 1000 * (scene.motion.t0 + 0.95 * (scene.motion.end - scene.motion.t0))
 }
+
+// When the opening drop is 95% over, in performance.now() time: the hero's text waits for it on the
+// first load (page.js). 0 on a still frame.
+export const dropOver = () => scene.ready
 
 function hop(now) {
   if (scene.motion || reduce.matches) return

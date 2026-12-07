@@ -448,19 +448,6 @@ a:hover {
   font: 500 22px/1.5 var(--sans);
 }
 
-.credits {
-  margin-top: 2.5rem;
-  color: var(--dim);
-}
-
-.credits li {
-  margin-top: 0.4rem;
-}
-
-.credits a {
-  color: var(--text);
-}
-
 /* Phones: one column, and an index entry takes two lines: name and links, then what it is. */
 @media (max-width: 760px) {
   .band-text,

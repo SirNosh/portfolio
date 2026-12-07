@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
+import { dropOver } from './court'
 
 // The motion CSS can't do by itself (the rest is in page.css).
 // - Each [data-reveal] rises into view once, the first time it enters; things entering together go a
 //   beat apart. index.html hides them before the first paint, unless the reader prefers reduced motion.
+//   On the first load the hero's text waits until the ball has all but landed (court.js).
 // - The page ends on a copy of the hero (.loop). Once it fills the screen, the page jumps to the top,
 //   where the same picture is: the scroll goes round with no seam. The copy is drawn as already risen.
 // Also: a link straight to a section (/#architectures) lands on it. The browser looks for the anchor
@@ -24,8 +26,10 @@ export function usePage() {
   useEffect(() => {
     if (!document.documentElement.classList.contains('reveal')) return undefined
     const reveal = new IntersectionObserver((entries) => {
+      const drop = Math.max(0, dropOver() - performance.now())
       entries.filter((entry) => entry.isIntersecting).forEach((entry, order) => {
-        entry.target.style.setProperty('--delay', `${order * 70}ms`)
+        const wait = entry.target.closest('[data-hero]') ? drop : 0
+        entry.target.style.setProperty('--delay', `${wait + order * 70}ms`)
         entry.target.dataset.shown = ''
         reveal.unobserve(entry.target)
       })

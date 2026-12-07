@@ -2,7 +2,7 @@
 
 Single-page portfolio: **[sirnosh.github.io/portfolio](https://sirnosh.github.io/portfolio/)**
 
-One dark scrolling page, newest work first. It opens on a hyper-pixelated night court, drawn live: a tennis ball drops in, bounces and settles on the baseline, and hops in place when you point at it. The name sits over it in bold caps. Then come the chapters (evals, agents, reinforcement learning, architectures, then work, writing and contact). Their lines are a rebus, with small cut-out pictures set between the words. Each project gets one line of what it is, in mono, and everything else in a chapter is a one-line list. At the foot, the page comes round to the top again.
+One dark scrolling page, newest work first. It opens on a hyper-pixelated night court, drawn live: a tennis ball drops in, bounces and settles on the baseline, and hops in place when you point at it. As it lands, the name rises over it in bold caps. Then come the chapters (evals, agents, reinforcement learning, architectures, then work, writing and contact). Their lines are a rebus, with small cut-out pictures set between the words. Each project gets one line of what it is, in mono, and everything else in a chapter is a one-line list. At the foot, the page comes round to the top again.
 
 ## How it works
 
@@ -24,7 +24,7 @@ Type: two families. Space Grotesk for every word (bold caps for the name and tit
 - **Pictures** come from Wikimedia Commons (CC0 or public domain only) and The Met's Open Access collection (public domain only). Add one to `scripts/cast/manifest.json` (`band: true` for a photograph behind a chapter, anything else is a cut-out for a line), then run from the repo root:
 
   ```
-  python -I scripts/cast/fetch.py      # downloads the originals outside the repo; writes src/app/credits.json
+  python -I scripts/cast/fetch.py      # downloads the originals outside the repo; records their sources in src/app/credits.json
   python -I scripts/cast/cut.py ID     # develops it (a cut-out is matted first) into public/assets/cast/ID.webp
   ```
 
@@ -67,4 +67,4 @@ The build uses `base: '/portfolio/'`. Every push to `main` deploys to GitHub Pag
 
 ## Credits
 
-Every photograph and cut-out is CC0 or public domain, from Wikimedia Commons or The Met. Each one is credited, with a link to its source page, at the foot of the site's index (`src/app/credits.json`).
+Every photograph and cut-out is CC0 or public domain, from Wikimedia Commons or The Met. Where each one comes from, with a link to its source page, is recorded in `src/app/credits.json`.

@@ -4,7 +4,7 @@ Wikimedia Commons (`commons`, a file title).
 Refuses anything the Met doesn't mark public domain, and any Commons file that isn't CC0 or public
 domain.
 Originals go to CAST_RAW (default
-C:\\Users\\devya\\cast-raw\\full), outside the repo; the credits the site shows go to
+C:\\Users\\devya\\cast-raw\\full), outside the repo; where each one comes from is recorded in
 src/app/credits.json.
 
 Run from the repo root:  python -I scripts/cast/fetch.py

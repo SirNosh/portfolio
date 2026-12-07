@@ -1,5 +1,5 @@
 /* The page: a dark ground on a twelve-column grid. It opens on the hero's night court with the name
-   over it; a chapter opens on its number, title and headline, and a line of what each project is
+   over it; a chapter opens on its title and headline, and a line of what each project is
    follows in mono. Motion is quiet: lines rise in once (src/lib/page.js). The grain is still. Reduced
    motion keeps all of it still. */
 :root {
@@ -149,7 +149,6 @@ a:hover {
   text-wrap: balance;
 }
 
-.label,
 .note,
 .links,
 .what,
@@ -158,14 +157,6 @@ a:hover {
   font-family: var(--mono);
   font-size: 13px;
   line-height: 1.6;
-}
-
-.label {
-  margin: 0 0 0.5rem;
-  color: var(--glow);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .note {

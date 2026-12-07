@@ -18,7 +18,7 @@ function Index({ dialog }) {
       <nav aria-label="Sections">
         <ol>
           {sections.filter((section) => section.title).map((section) => (
-            <li key={section.id}><a href={`#${section.id}`}>{section.number} — {section.title.replace(/\s*\[[^\]]+\]/g, '')}</a></li>
+            <li key={section.id}><a href={`#${section.id}`}>{section.title.replace(/\s*\[[^\]]+\]/g, '')}</a></li>
           ))}
         </ol>
       </nav>

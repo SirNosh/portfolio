@@ -6,7 +6,7 @@ One dark scrolling page, newest work first. It opens on a hyper-pixelated night 
 
 ## How it works
 
-- **The script.** `src/app/script.js` holds every section: its number, title and band, its rebus lines, its featured rows (a line, what it is, links) and its index rows (a name, what it is, links). The comment at its top explains the format. In a line, `[word]` sets a picture; `pictures` says which picture stands for which word, and the index dialog shows them as a legend.
+- **The script.** `src/app/script.js` holds every section: its title and band, its rebus lines, its featured rows (a line, what it is, links) and its index rows (a name, what it is, links). The comment at its top explains the format. In a line, `[word]` sets a picture; `pictures` says which picture stands for which word, and the index dialog shows them as a legend.
 - **Sections.** `src/components/Section.jsx` draws the hero's band, the rows and the index; `src/components/Rebus.jsx` parses a line. The words always stay, so the pictures are decorative.
 - **Motion** (`src/styles/page.css`, `src/lib/page.js`). Lines rise into view once; the page scrolls natively, so the wheel is never hijacked. The hero's court (`src/lib/court.js`) is drawn at 24 frames a second, only while it's on screen. Reduced motion keeps everything still and visible, and the court is one still frame.
 - **The loop.** The page ends on a copy of the hero; once it fills the screen, the page jumps to the top, where the same picture is.

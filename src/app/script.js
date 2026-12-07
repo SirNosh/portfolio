@@ -5,8 +5,8 @@ import { contact } from './siteData'
 //   [word]  sets a picture between the words. `pictures` says which chip stands for which word: one
 //           picture always means one word, and the index shows them as a legend. The words stay, so
 //           the pictures are decorative.
-// The chapters run newest first (01 evals … 04 architectures): scrolling down goes into the past.
-// A section has a number and a title (the hero has neither; it opens on a band, 'court', its night
+// The chapters run newest first (evals … architectures): scrolling down goes into the past.
+// A section has a title (the hero has none; it opens on a band, 'court', its night
 // court drawn live by src/lib/court.js), and holds any of: big rebus `lines`, featured `rows` (a rebus
 // line and one line of what the project is) and one-line `index` entries (a name, what it is, links).
 
@@ -63,7 +63,6 @@ export const sections = [
   },
   {
     id: 'about',
-    number: '00',
     title: 'Who I am',
     lines: [
       'A master’s [mortarboard] at Johns Hopkins.',
@@ -73,7 +72,6 @@ export const sections = [
   },
   {
     id: 'evals',
-    number: '01',
     title: 'Evals',
     headline: 'Now: evals [justice]. How do you know it works?',
     rows: [
@@ -95,7 +93,6 @@ export const sections = [
   },
   {
     id: 'agents',
-    number: '02',
     title: 'Agents',
     headline: 'Before that: the harness [rope] around a model.',
     rows: [
@@ -154,7 +151,6 @@ export const sections = [
   },
   {
     id: 'rl',
-    number: '03',
     title: 'Reinforcement learning',
     headline: 'Earlier: behaviour shaped by reward [cookie].',
     rows: [
@@ -195,7 +191,6 @@ export const sections = [
   },
   {
     id: 'architectures',
-    number: '04',
     title: 'Architectures',
     headline: 'First: how a model computes [gpu].',
     rows: [
@@ -253,7 +248,6 @@ export const sections = [
   },
   {
     id: 'work',
-    number: '05',
     title: 'Work',
     headline: 'Meanwhile, on the job.',
     rows: [
@@ -287,7 +281,6 @@ export const sections = [
   },
   {
     id: 'elsewhere',
-    number: '06',
     title: 'Elsewhere',
     rows: [
       {
@@ -339,7 +332,6 @@ export const sections = [
   },
   {
     id: 'writing',
-    number: '07',
     title: 'Writing [typewriter]',
     // Posts live on Substack now (sirnosh.substack.com).
     rows: [
@@ -355,7 +347,6 @@ export const sections = [
   },
   {
     id: 'contact',
-    number: '08',
     title: 'Contact',
     headline: 'Say hello [airmail].',
     links: [['Email', contact.mailto], ['GitHub', contact.github], ['LinkedIn', contact.linkedin]],

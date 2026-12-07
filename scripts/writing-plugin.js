@@ -3,11 +3,10 @@ import path from 'path'
 import { Marked } from 'marked'
 
 // Renders writing/<slug>/index.md into standalone pages at <base>writing/<slug>/, styled like the
-// site but without the React bundle, and exposes post metadata as `virtual:writings`.
+// site but without the React bundle. The page's writing section links to Substack instead
+// (src/app/script.js); these pages stay so links already shared keep working.
 
 const SITE = 'https://sirnosh.github.io'
-const VIRTUAL = 'virtual:writings'
-const RESOLVED = `\0${VIRTUAL}`
 const DARK_QUERY = '@media (prefers-color-scheme: dark)'
 
 const escape = (value) => String(value)
@@ -46,18 +45,19 @@ function loadPosts(root, base) {
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
-// The figures switch palette with the OS colour scheme; the pages are light only, so each figure
-// ships with its dark rules taken out.
-export function lightOnly(svg) {
+// The figures switch palette with the OS colour scheme; the pages are dark only, so each figure ships
+// with its dark rules unwrapped from their media query (they follow the light ones, so they win).
+export function darkOnly(svg) {
   const start = svg.indexOf(DARK_QUERY)
   if (start < 0) return svg
+  const open = svg.indexOf('{', start)
   let depth = 0
-  let end = svg.indexOf('{', start)
+  let end = open
   for (; end < svg.length; end += 1) {
     if (svg[end] === '{') depth += 1
     else if (svg[end] === '}' && (depth -= 1) === 0) break
   }
-  return svg.slice(0, start) + svg.slice(end + 1)
+  return svg.slice(0, start) + svg.slice(open + 1, end) + svg.slice(end + 1)
 }
 
 // Width/height from the SVG root reserve each figure's space before its lazy load.
@@ -101,7 +101,7 @@ function renderPage(post, base, css) {
   <title>${escape(post.title)} · Dev Vyas</title>
   <meta name="description" content="${escape(post.summary)}" />
   <link rel="canonical" href="${url}" />
-  <meta name="theme-color" content="#f4ead5" />
+  <meta name="theme-color" content="#101216" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Dev Vyas" />
   <meta property="og:title" content="${escape(post.title)}" />
@@ -115,13 +115,13 @@ function renderPage(post, base, css) {
   <link rel="icon" type="image/png" href="${base}nosh.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Courier+Prime:wght@400;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono&display=swap" rel="stylesheet" />
   <style>${css}</style>
 </head>
 <body>
   <header class="post-bar">
-    <a class="wordmark" href="${base}">Dev Vyas<span class="dot" aria-hidden="true"></span></a>
-    <span class="crumb" aria-hidden="true">## writing</span>
+    <a class="wordmark" href="${base}">Dev Vyas<span class="stop">.</span></a>
+    <span class="crumb" aria-hidden="true">writing</span>
   </header>
   <main class="post">
     <article class="post-body">
@@ -148,7 +148,7 @@ export default function writingPlugin() {
     .replace(/url\("\/assets\//g, `url("${base}assets/`)
   const figure = (post, name) => {
     const file = path.join(post.dir, 'images', name)
-    return fs.existsSync(file) ? lightOnly(fs.readFileSync(file, 'utf8')) : null
+    return fs.existsSync(file) ? darkOnly(fs.readFileSync(file, 'utf8')) : null
   }
 
   return {
@@ -158,14 +158,6 @@ export default function writingPlugin() {
       base = config.base
       outDir = path.resolve(root, config.build.outDir)
       building = config.command === 'build'
-    },
-    resolveId(id) {
-      return id === VIRTUAL ? RESOLVED : null
-    },
-    load(id) {
-      if (id !== RESOLVED) return null
-      const writings = loadPosts(root, base).map(({ slug, title, date, dateLabel, summary, url }) => ({ slug, title, date, dateLabel, summary, url }))
-      return `export const writings = ${JSON.stringify(writings)}`
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -198,7 +190,7 @@ export default function writingPlugin() {
         fs.mkdirSync(path.join(target, 'images'), { recursive: true })
         fs.writeFileSync(path.join(target, 'index.html'), renderPage(post, base, styles()))
         for (const name of fs.readdirSync(path.join(post.dir, 'images')).filter((file) => file.endsWith('.svg'))) {
-          fs.writeFileSync(path.join(target, 'images', name), lightOnly(fs.readFileSync(path.join(post.dir, 'images', name), 'utf8')))
+          fs.writeFileSync(path.join(target, 'images', name), darkOnly(fs.readFileSync(path.join(post.dir, 'images', name), 'utf8')))
         }
         if (fs.existsSync(path.join(post.dir, 'og.png'))) fs.copyFileSync(path.join(post.dir, 'og.png'), path.join(target, 'og.png'))
       }

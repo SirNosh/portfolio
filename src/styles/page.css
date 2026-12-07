@@ -1,0 +1,499 @@
+/* The page: a dark ground on a twelve-column grid. A chapter opens on a full-bleed photograph band
+   with its title and headline over it; a line of what each project is follows in mono. Motion is quiet: lines rise in once
+   (src/lib/page.js), and bands drift a little slower than the page and come into focus. The bands'
+   grain is still. Reduced motion keeps all of it still. */
+:root {
+  --gutter: clamp(16px, 4vw, 56px);
+  --bar: calc(48px + var(--sat));
+  --rule: rgb(236 230 218 / 0.14);
+  /* Cream type glows red at its edges, as film halates round a highlight. */
+  --halation: 0 0 0.08em rgb(255 75 43 / 0.45), 0 0 0.5em rgb(255 75 43 / 0.22);
+  color-scheme: dark;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--glow);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 200ms var(--ease);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.stop {
+  color: var(--token);
+}
+
+/* The top bar: the wordmark and the index, on a strip of the ground. */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: var(--sat) calc(var(--gutter) + var(--sar)) 0 calc(var(--gutter) + var(--sal));
+  background: var(--ground);
+  border-bottom: 1px solid var(--rule);
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wordmark {
+  font: 700 17px/1 var(--caps);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.index-open,
+.index-close {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.section {
+  scroll-margin-top: var(--bar);
+}
+
+/* A band: the photograph (or the hero's court), a shade that sinks its foot into the ground, and its
+   grain over both. */
+.band {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-content: end;
+  min-height: 78svh;
+  overflow: hidden;
+  padding: calc(var(--bar) + 10vh) calc(var(--gutter) + var(--sar)) 9vh calc(var(--gutter) + var(--sal));
+}
+
+.band[data-hero] {
+  min-height: 100svh;
+}
+
+.band-photo {
+  position: absolute;
+  inset: -11vh 0;
+  z-index: -2;
+  width: 100%;
+  height: calc(100% + 22vh);
+  object-fit: cover;
+}
+
+/* The hero's night court (src/lib/court.js): a few thousand pixels shown large with hard edges, and a
+   soft copy of them over the top that glows. */
+.court {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.court-glow {
+  image-rendering: auto;
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--film) 0 0 / 256px;
+  mix-blend-mode: overlay;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+/* The court is dark and has its own pixels; less grain keeps its night black. */
+.band[data-hero]::after {
+  opacity: 0.2;
+}
+
+.band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* A feathered shadow where the text sits (lower left), so it holds over a bright patch of light. */
+  background:
+    radial-gradient(ellipse 80% 70% at 18% 70%, rgb(16 18 22 / 0.62), transparent),
+    linear-gradient(to bottom, rgb(16 18 22 / 0.55), transparent 22%, transparent 45%, var(--ground));
+  pointer-events: none;
+}
+
+.band-text {
+  position: relative;
+  grid-column: 1 / span 7;
+}
+
+.band[data-hero] .band-text {
+  grid-column: 1 / span 9;
+}
+
+/* Names and chapter titles: bold caps that halate. */
+.hero-name,
+.title {
+  margin: 0 0 0.12em;
+  font: 700 clamp(2.8rem, 9vw, 7.5rem)/0.86 var(--caps);
+  letter-spacing: -0.01em;
+  word-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: var(--halation);
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  text-wrap: balance;
+}
+
+/* Over a photograph, a feathered shadow under the halation keeps the caps off a bright patch. */
+.band .title {
+  text-shadow: var(--halation), 0 0 0.25em rgb(16 18 22 / 0.55);
+}
+
+.headline {
+  margin: 0;
+  font: 500 clamp(1.6rem, 3.2vw, 2.9rem)/1.08 var(--sans);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.label,
+.note,
+.links,
+.what,
+.row-meta,
+.index-rows {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.label {
+  margin: 0 0 0.5rem;
+  color: var(--glow);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Small red type doesn't hold over a photograph; there it goes cream, on a tab of the ground. */
+.band .label {
+  justify-self: start;
+  width: fit-content;
+  padding: 0.15em 0.5em;
+  background: var(--ground);
+  color: var(--text);
+}
+
+.note {
+  margin: 1rem 0 0;
+  letter-spacing: 0.02em;
+}
+
+.links {
+  margin: 0.8rem 0 0;
+}
+
+/* Below the band: a section's lines, rows and index on the grid. */
+.plain {
+  padding: clamp(3rem, 8vh, 5rem) calc(var(--gutter) + var(--sar)) 0 calc(var(--gutter) + var(--sal));
+}
+
+.plain,
+.body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.plain > * {
+  grid-column: 1 / -1;
+}
+
+.body {
+  padding: clamp(1.5rem, 4vh, 2.5rem) calc(var(--gutter) + var(--sar)) clamp(2rem, 5vh, 3.5rem) calc(var(--gutter) + var(--sal));
+}
+
+.line {
+  margin: 0;
+  font: 500 clamp(1.25rem, 2vw, 1.75rem)/1.15 var(--sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.line.big {
+  grid-column: 3 / span 9;
+  margin-bottom: 0.35em;
+  font-size: clamp(1.6rem, 3.2vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* A featured row: name and dates, the rebus line and one line of what it is. */
+.row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding: 1.3rem 0;
+}
+
+.row-meta {
+  grid-column: 1 / span 2;
+}
+
+.row-meta h3 {
+  margin: 0;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.row-meta p {
+  margin: 0.25rem 0 0;
+  color: var(--dim);
+}
+
+.row-body {
+  grid-column: 3 / span 6;
+}
+
+.row .what {
+  margin: 0.5rem 0 0;
+  color: var(--dim);
+}
+
+/* The chapter's index: one mono line per project. The name sits under the row names and what it is
+   under the row text (the first column is two of the page's columns and a gap); the links follow
+   the chapter's longest line. */
+.index-rows {
+  grid-column: 1 / -1;
+  padding-top: 1.3rem;
+}
+
+.index-rows ol {
+  display: grid;
+  grid-template-columns: calc((100% - 11 * 24px) / 6 + 24px) minmax(0, max-content) auto;
+  justify-content: start;
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index-rows li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding: 0.2rem 0;
+}
+
+.index-rows .name {
+  font-weight: 500;
+}
+
+.index-rows .links {
+  margin: 0;
+}
+
+/* A picture in a line: the object is 1.15em tall and sits on the baseline; the rest of the image is
+   transparent margin for its glow (cut.py pads a tenth of the object's height each side). */
+.picture {
+  white-space: nowrap;
+}
+
+.picture img {
+  width: auto;
+  height: 1.38em;
+  margin: -0.115em;
+  vertical-align: baseline;
+  /* A thin red rim, so a dark object doesn't sink into the ground (bright ones halate already). */
+  filter: drop-shadow(0 0 0.04em rgb(255 75 43 / 0.5));
+  transition: translate 300ms var(--ease);
+}
+
+.picture:hover img {
+  translate: 0 -2px;
+}
+
+/* The copy of the hero the page ends on (page.js jumps from it to the top). A pixel taller than the
+   tallest screen, so the jump point can be reached; below the band it is bare ground, as below the hero. */
+.loop {
+  min-height: calc(100lvh + 1px);
+}
+
+/* Rising into view: index.html adds .reveal when motion is welcome, page.js adds data-shown. */
+.reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(0.4em);
+  filter: blur(4px);
+  transition:
+    opacity 700ms var(--ease) var(--delay, 0ms),
+    transform 700ms var(--ease) var(--delay, 0ms),
+    filter 700ms var(--ease) var(--delay, 0ms);
+}
+
+.reveal [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.reveal [data-reveal] .picture img {
+  scale: 0.92;
+  transition:
+    scale 600ms var(--ease) calc(var(--delay, 0ms) + 180ms),
+    translate 300ms var(--ease);
+}
+
+.reveal [data-shown] .picture img {
+  scale: 1;
+}
+
+/* Bands drift at about 0.9 of the page and pull focus as they enter. Browsers without scroll-driven
+   animations show them still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .band-photo {
+      animation: drift linear both, focus linear both;
+      animation-timeline: view(), view();
+      animation-range: cover, entry 0% cover 50%;
+    }
+  }
+}
+
+@keyframes drift {
+  from { transform: translateY(-10vh); }
+  to { transform: translateY(10vh); }
+}
+
+@keyframes focus {
+  from { filter: blur(8px); }
+  to { filter: none; }
+}
+
+/* The index dialog. */
+.index {
+  width: min(440px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: calc(16px + var(--sat)) calc(var(--gutter) + var(--sar)) calc(32px + var(--sab)) var(--gutter);
+  border: 0;
+  border-left: 1px solid var(--rule);
+  background: var(--ground);
+  color: var(--text);
+  font: 13px/1.6 var(--mono);
+}
+
+.index::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.index form {
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.index ol,
+.index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index nav li {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.index nav a {
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.index h2 {
+  margin: 2.5rem 0 0.6rem;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.legend li {
+  font: 500 22px/1.5 var(--sans);
+}
+
+.credits {
+  margin-top: 2.5rem;
+  color: var(--dim);
+}
+
+.credits li {
+  margin-top: 0.4rem;
+}
+
+.credits a {
+  color: var(--text);
+}
+
+/* Phones: one column, and an index entry takes two lines: name and links, then what it is. */
+@media (max-width: 760px) {
+  .band-text,
+  .band[data-hero] .band-text,
+  .line.big,
+  .row-meta,
+  .row-body {
+    grid-column: 1 / -1;
+  }
+
+  .row {
+    padding: 1.1rem 0;
+  }
+
+  .row-meta {
+    margin-bottom: 0.5rem;
+  }
+
+  .index-rows ol {
+    display: block;
+  }
+
+  .index-rows li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 2ch;
+  }
+
+  .index-rows .what {
+    grid-column: 1 / -1;
+  }
+
+  .index-rows .links {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

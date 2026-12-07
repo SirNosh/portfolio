@@ -1,231 +1,166 @@
 {
-  "about": "The cast and props, all from The Met's Open Access collection (public domain). `crop` is [left, top, right, bottom] as fractions of the original image, applied after matting (it cuts off a bust's museum mount, say). `matte: false` hangs a painting whole, in a frame.",
+  "about": "The pictures: `met` is an object in The Met's Open Access collection (public domain), `commons` a file on Wikimedia Commons (CC0 or public domain). `band: true` is a photograph hung full-bleed behind a chapter's title; anything else is a chip, a small cut-out set inline in a rebus line. `crop` is [left, top, right, bottom] as fractions of the original image (a chip's is applied after matting: it cuts off a bust's museum mount, say). A band's `mirror` flips it left to right; its `motion` is [x, y], how far a moving camera smears it, as fractions of its long side.",
   "assets": [
     {
-      "id": "model",
-      "met": 248142,
-      "role": "the model, on the hero's plinth"
-    },
-    {
-      "id": "expert-a",
-      "met": 248897,
-      "role": "an expert",
-      "crop": [
-        0,
-        0,
-        1,
-        0.905
+      "id": "fog",
+      "commons": "File:Trees around Brastad soccer arena in fog (4).jpg",
+      "band": true,
+      "role": "band: 04 architectures, streetlamps through trees in fog",
+      "motion": [
+        0.02,
+        0
       ]
     },
     {
-      "id": "expert-b",
-      "met": 248741,
-      "role": "an expert",
-      "crop": [
+      "id": "streaks",
+      "commons": "File:Speedy traffic at slower sutter speed.jpg",
+      "band": true,
+      "role": "band: 01 evals, light streaks standing like the bars of a chart",
+      "motion": [
         0,
-        0,
-        1,
-        0.922
+        0.015
       ]
     },
     {
-      "id": "expert-c",
-      "met": 248467,
-      "role": "an expert",
-      "crop": [
-        0,
-        0,
-        1,
-        0.915
+      "id": "trails",
+      "commons": "File:Traffic light trails in LA (Unsplash).jpg",
+      "band": true,
+      "role": "band: 02 agents, a city's light trails at night, seen from above",
+      "motion": [
+        0.015,
+        0
       ]
     },
     {
-      "id": "expert-d",
-      "met": 248118,
-      "role": "an expert",
-      "crop": [
-        0,
-        0,
-        1,
-        0.88
+      "id": "tram",
+      "commons": "File:Aleksanterinkatu Helsinki at night 2022-09-18 03.jpg",
+      "band": true,
+      "role": "band: 03 reinforcement learning, a tram passing at night on its rails",
+      "motion": [
+        0.02,
+        0
+      ],
+      "mirror": true
+    },
+    {
+      "id": "crossing",
+      "commons": "File:Traffic at night (Unsplash).jpg",
+      "band": true,
+      "role": "band: 05 work, a crossing at night from above",
+      "motion": [
+        0.015,
+        0
       ]
     },
     {
-      "id": "chooser",
-      "met": 13211,
-      "role": "the chooser, the learned router"
+      "id": "train",
+      "commons": "File:Midnight train (Unsplash).jpg",
+      "band": true,
+      "role": "band: 09 contact, a night train passing a platform",
+      "motion": [
+        0.025,
+        0
+      ]
     },
     {
-      "id": "clock",
-      "met": 206981,
-      "role": "the hero's clock"
-    },
-    {
-      "id": "chair",
-      "met": 1720,
-      "role": "the hero's chair"
-    },
-    {
-      "id": "bridle",
-      "met": 26641,
-      "role": "harness engineering: a bridle on a horse head"
-    },
-    {
-      "id": "watch",
-      "met": 186273,
-      "role": "efficient ML: a pocket watch"
-    },
-    {
-      "id": "book",
-      "met": 447938,
-      "role": "the paper, and the ledgers"
-    },
-    {
-      "id": "jar",
-      "met": 2412,
-      "role": "the cache: a lidded jar"
-    },
-    {
-      "id": "globe",
-      "met": 207816,
-      "role": "recurrent computation: the token orbits it"
-    },
-    {
-      "id": "die-a",
-      "met": 455219,
-      "role": "entropy: a die"
-    },
-    {
-      "id": "die-b",
-      "met": 455220,
-      "role": "entropy: a die"
-    },
-    {
-      "id": "worker",
-      "met": 203483,
-      "role": "a worker, with a wheelbarrow"
-    },
-    {
-      "id": "reviewer",
-      "met": 459088,
-      "role": "a reviewer, reading"
-    },
-    {
-      "id": "hand",
-      "met": 252966,
-      "role": "the intervention: a hand that stops the dominoes"
+      "id": "gpu",
+      "commons": "File:NVIDIA-GTX-1070-FoundersEdition-FL.jpg",
+      "role": "compute: a graphics card"
     },
     {
       "id": "justice",
       "met": 197057,
-      "role": "the verifier: Justice with her scales"
+      "role": "evals: Justice with her scales"
     },
     {
-      "id": "vulcan",
-      "met": 206781,
-      "role": "the executor: Vulcan, mid-strike"
+      "id": "rope",
+      "commons": "File:Cordage chantier de l'Hermione Rochefort sur Mer.jpg",
+      "role": "harness, agents: a coil of hemp rope, stored"
     },
     {
-      "id": "lacquer-lid",
-      "met": 910551,
-      "role": "the black box's lid",
+      "id": "mortarboard",
+      "commons": "File:Graduation-1449488 1920.jpg",
+      "role": "master's: a mortarboard on a pebble, with a diploma",
       "crop": [
-        0,
-        0,
-        1,
-        0.47
+        0.315,
+        0.1,
+        0.655,
+        0.71
       ]
     },
     {
-      "id": "lacquer",
-      "met": 910551,
-      "role": "the black box",
+      "id": "paperback",
+      "commons": "File:Stripped paperback.jpg",
+      "role": "pages: a paperback without its cover, the pages edge-on"
+    },
+    {
+      "id": "spanners",
+      "commons": "File:Set of six combination spanners.jpg",
+      "role": "experts: a graded set of spanners"
+    },
+    {
+      "id": "moka",
+      "commons": "File:Moka Pot (55013301353).jpg",
+      "role": "brewing: a moka pot"
+    },
+    {
+      "id": "piggy-bank",
+      "commons": "File:Piggy bank on pink background.jpg",
+      "role": "cache: a pink piggy bank"
+    },
+    {
+      "id": "knight",
+      "commons": "File:Chess set MET LC-48 174 32-002.jpg",
+      "role": "games: a silver chess knight, cut from a row of the set",
       "crop": [
-        0,
-        0.47,
-        1,
-        1
+        0.188,
+        0.4,
+        0.29,
+        0.93
       ]
     },
     {
-      "id": "still-life",
-      "met": 436305,
-      "role": "a picture for detection boxes (hung whole)",
-      "matte": false,
+      "id": "blocks",
+      "commons": "File:Builing blocks design-1.jpg",
+      "role": "childhood: a toy car built of plastic blocks"
+    },
+    {
+      "id": "wheel",
+      "commons": "File:Land Rover Defender 110 (L316), rear side with door and spare wheel.jpg",
+      "role": "tire: a spare wheel",
       "crop": [
-        0.025,
+        0.36,
+        0,
+        0.91,
+        0.885
+      ]
+    },
+    {
+      "id": "iphone",
+      "commons": "File:Back of iPhone 8 and iPhone 14 Pro (52818642919).jpg",
+      "role": "camera: the back of an iPhone 14 Pro",
+      "crop": [
+        0.18,
         0.035,
-        0.965,
-        0.965
+        0.502,
+        0.945
       ]
     },
     {
-      "id": "jar-a",
-      "met": 188538,
-      "role": "a drug jar"
-    },
-    {
-      "id": "jar-b",
-      "met": 194298,
-      "role": "a drug jar"
-    },
-    {
-      "id": "jar-c",
-      "met": 197222,
-      "role": "a drug jar"
-    },
-    {
-      "id": "ecorche",
-      "met": 195365,
-      "role": "an anatomical figure, for Dissect"
-    },
-    {
-      "id": "hound",
-      "met": 205377,
-      "role": "the watchdog"
-    },
-    {
-      "id": "clouds",
-      "met": 438642,
-      "role": "the sky, for Parallax (hung whole)",
-      "matte": false
-    },
-    {
-      "id": "desk",
-      "met": 197364,
-      "role": "the desk, for Parallax"
-    },
-    {
-      "id": "microscope",
-      "met": 207549,
-      "role": "NOSH's instrument"
-    },
-    {
-      "id": "seal",
-      "met": 466069,
-      "role": "the seal matrix that stamps",
+      "id": "airmail",
+      "commons": "File:Airmail envelopes.jpg",
+      "role": "hello: an airmail envelope",
       "crop": [
-        0.5,
-        0,
-        1,
-        1
+        0.25,
+        0.525,
+        0.74,
+        0.975
       ]
     },
     {
-      "id": "wax",
-      "met": 466069,
-      "role": "its impression in red wax",
-      "crop": [
-        0,
-        0,
-        0.5,
-        1
-      ]
-    },
-    {
-      "id": "inkstand",
-      "met": 191270,
-      "role": "the writing desk's inkstand"
+      "id": "cookie",
+      "commons": "File:Chocolate chip cookie.jpg",
+      "role": "reward: a chocolate chip cookie"
     }
   ]
 }

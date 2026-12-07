@@ -10,15 +10,15 @@ html {
 html,
 body {
   margin: 0;
-  background: var(--set-blush);
-  color: var(--set-ink);
+  background: var(--ground);
+  color: var(--text);
   overflow-x: clip;
 }
 
 body {
   min-height: 100%;
-  font-family: var(--grotesk);
-  font-weight: 450;
+  font-family: var(--sans);
+  font-weight: 400;
   text-rendering: optimizeLegibility;
 }
 

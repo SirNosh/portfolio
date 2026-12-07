@@ -1,9 +1,9 @@
-/* Writing pages: a reading column on the stage's cream, in its type: Archivo, Instrument Serif italic
-   for emphasis, Courier Prime for code and notes, and the teal token. Inlined into each post page after
-   tokens.css by scripts/writing-plugin.js. */
+/* Writing pages: a reading column on the page's dark ground, in its type: Space Grotesk for the text
+   and in bold caps for the title, Space Mono for code and notes, red-orange
+   underlines and the teal full stop. Inlined into each post page after tokens.css by
+   scripts/writing-plugin.js. */
 :root {
-  --muted: #665d4e;
-  --line: rgb(23 20 15 / 0.18);
+  --line: rgb(236 230 218 / 0.14);
 }
 
 * {
@@ -14,30 +14,18 @@ html,
 body {
   margin: 0;
   overflow-x: clip;
-  background: var(--set-cream);
-  color: var(--set-ink);
+  background: var(--ground);
+  color: var(--text);
 }
 
 body {
-  font-family: var(--grotesk);
+  font-family: var(--sans);
   font-weight: 400;
   font-size: 18px;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-}
-
-/* The site's grain over the page, as on the stage (stage.css). */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  background: url("/assets/cast/grain.png");
-  mix-blend-mode: hard-light;
-  opacity: 0.4;
-  pointer-events: none;
 }
 
 ::selection {
@@ -62,7 +50,7 @@ a {
   padding-right: max(1.25rem, var(--sar));
 }
 
-/* The stage's top bar: the wordmark, its full stop the token, and where you are. */
+/* The main page's top bar: the wordmark, its full stop the token, and where you are. */
 .post-bar {
   display: flex;
   align-items: baseline;
@@ -71,25 +59,21 @@ a {
 }
 
 .wordmark {
-  font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
+  font: 700 17px/1 var(--caps);
+  letter-spacing: 0.02em;
   text-decoration: none;
   text-transform: uppercase;
 }
 
-.wordmark .dot {
-  display: inline-block;
-  width: 0.3em;
-  height: 0.3em;
-  margin-left: 0.08em;
-  border-radius: 50%;
-  background: var(--token);
+.stop {
+  color: var(--token);
 }
 
 .crumb {
-  font-family: var(--note);
-  font-size: 0.78rem;
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
 }
 
 .post {
@@ -100,21 +84,27 @@ a {
 .post-body h1,
 .post-body h2,
 .post-body h3 {
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   scroll-margin-top: 1.5rem;
 }
 
+/* The title: bold caps that halate, like the chapter titles. */
 .post-body h1 {
   margin: 0 0 1.1rem;
-  font-size: clamp(2.4rem, 8vw, 4.2rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font: 700 clamp(2.6rem, 9vw, 4.6rem)/0.9 var(--caps);
+  letter-spacing: -0.01em;
   text-transform: uppercase;
+  text-shadow: 0 0 0.08em rgb(255 75 43 / 0.45), 0 0 0.5em rgb(255 75 43 / 0.22);
 }
 
-/* The italic line under the title is the deck. */
+/* No italics anywhere: Markdown's *emphasis* reads as plain text. */
+.post-body em {
+  font-style: normal;
+}
+
+/* The line under the title is the deck. */
 .post-body h1 + p {
   margin: 0 0 2.2rem;
   font-size: 1.3rem;
@@ -129,12 +119,6 @@ a {
 .post-body h3 {
   margin: 2.4rem 0 0.7rem;
   font-size: clamp(1.25rem, 3.4vw, 1.45rem);
-}
-
-.post-body em {
-  font-family: var(--serif);
-  font-size: 1.12em;
-  line-height: 1;
 }
 
 .post-body p,
@@ -153,32 +137,32 @@ a {
 }
 
 .post-body strong {
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .post-body a,
 .post-foot a {
-  text-decoration-color: var(--token);
-  text-decoration-thickness: 0.12em;
+  text-decoration-color: var(--glow);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 .post-body a:hover,
 .post-foot a:hover {
-  text-decoration-thickness: 0.22em;
+  text-decoration-thickness: 2px;
 }
 
 .post-body hr {
   margin: 3.2rem 0;
   border: 0;
-  border-top: 1.5px solid var(--set-ink);
+  border-top: 1px solid rgb(236 230 218 / 0.5);
 }
 
 .post-body blockquote {
   margin: 1.8rem 0;
   padding: 0.9rem 1.25rem;
   border-left: 3px solid var(--token);
-  background: rgb(23 20 15 / 0.04);
+  background: rgb(236 230 218 / 0.04);
 }
 
 .post-body blockquote > :last-child {
@@ -217,16 +201,16 @@ a {
 }
 
 .post-body th {
-  font-weight: 700;
-  border-bottom: 1.5px solid var(--set-ink);
+  font-weight: 500;
+  border-bottom: 1px solid rgb(236 230 218 / 0.5);
 }
 
 .post-body code {
-  font-family: var(--note);
-  font-size: 0.92em;
+  font-family: var(--mono);
+  font-size: 0.86em;
   padding: 0.1em 0.35em;
   border-radius: 4px;
-  background: rgb(23 20 15 / 0.07);
+  background: rgb(236 230 218 / 0.08);
 }
 
 .post-body pre {
@@ -234,7 +218,7 @@ a {
   padding: 1rem 1.15rem;
   overflow-x: auto;
   border-radius: 8px;
-  background: rgb(23 20 15 / 0.06);
+  background: rgb(236 230 218 / 0.06);
   font-size: 0.85rem;
   line-height: 1.55;
 }
@@ -255,7 +239,7 @@ a {
 .post-body summary {
   padding: 0.75rem 0;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .post-body details[open] summary {
@@ -288,12 +272,12 @@ a {
   gap: 0.6rem 1.5rem;
   margin-top: 4rem;
   padding-top: 1.2rem;
-  border-top: 1.5px solid var(--set-ink);
-  font-family: var(--note);
-  font-size: 0.85rem;
-  color: var(--muted);
+  border-top: 1px solid rgb(236 230 218 / 0.5);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--dim);
 }
 
 .post-foot a {
-  color: var(--set-ink);
+  color: var(--text);
 }

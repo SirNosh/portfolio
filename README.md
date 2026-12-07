@@ -2,41 +2,39 @@
 
 Single-page portfolio: **[sirnosh.github.io/portfolio](https://sirnosh.github.io/portfolio/)**
 
-A scroll-staged manifesto. Every chapter is a flat-colour set, a wall over a floor, with museum cut-outs standing in it. Scrolling moves a playhead through the script: the lines come in one beat at a time and the props act them out. A teal token hops between words and props the whole way, and lands as the full stop on the name. After the curtain call, the page loops back to the start.
+One dark scrolling page, newest work first. It opens on a hyper-pixelated night court, drawn live: a tennis ball drops in, bounces and settles on the baseline, and hops in place when you point at it. The name sits over it in bold caps. Then come the chapters (evals, agents, reinforcement learning, architectures, then work, writing and contact). Their lines are a rebus, with small cut-out pictures set between the words. Each project gets one line of what it is, in mono, and everything else in a chapter is a one-line list. At the foot, the page comes round to the top again.
 
 ## How it works
 
-- **The script.** `src/app/script.js` is the whole stage in one file: each scene's wall and floor colours, its props, its lines, how it comes in and where the token goes. The comment at its top explains the format.
-- **The playhead.** `src/lib/film.js` gives each scene one paused anime.js timeline (its entrance, each beat's line and each beat's prop moves) and seeks it to the scroll position. The playhead eases toward the scroll every frame, so the stage trails with a little weight; the wheel is never hijacked. Scenes come in by iris, pan, tilt, rise or pull-back.
-- **Jumps.** The index, links, keyboard focus and `#hash` URLs land straight on a scene with all its beats shown.
-- **Scenes.** `src/components/Scene/Scene.jsx` draws a scene from its script entry. Its lines come first, so the page reads in order, and the set comes after. Props are placed in set units: a 1600 × 900 box anchored at the bottom centre of the screen. Things no photograph covers, such as a balance, dominoes, Delft tiles and the curtain, are drawn in CSS in `src/styles/stage.css`.
-- **The loop.** The curtain call sets the name exactly where the hero's stands. Scrolling on irises the hero back in round that same full stop, then the page returns to the top.
-- **Phones.** On a portrait screen the set is 60% of the height and cropped at the sides, and wide arrangements have their own portrait positions.
-- **Reduced motion.** The scenes sit in normal flow, each as its last beat leaves it, with nothing moving.
-- **Loading.** Pictures load for the scene in view and its neighbours.
+- **The script.** `src/app/script.js` holds every section: its number, title and band, its rebus lines, its featured rows (a line, what it is, links) and its index rows (a name, what it is, links). The comment at its top explains the format. In a line, `[word]` sets a picture; `pictures` says which picture stands for which word, and the index dialog shows them as a legend.
+- **Sections.** `src/components/Section.jsx` draws a band, the rows and the index; `src/components/Rebus.jsx` parses a line. The words always stay, so the pictures are decorative.
+- **Motion** (`src/styles/page.css`, `src/lib/page.js`). Lines rise into view once. Bands drift a little slower than the page and pull focus as they enter, as CSS scroll-driven animations, so the wheel is never hijacked. The hero's court (`src/lib/court.js`) is drawn at 24 frames a second, only while it's on screen. Reduced motion keeps everything still and visible, and the court is one still frame.
+- **The loop.** The page ends on a copy of the hero; once it fills the screen, the page jumps to the top, where the same picture is.
+- **Contrast.** Text over a photograph sits in a feathered shadow, and is measured on the pixels behind it: 3:1 for the name, titles and headlines, 4.5:1 for the rest.
 
 ## Stack
 
-React 19 · Vite · anime.js
+React 19 · Vite
 
-Type: Archivo for titles and lines, Instrument Serif italic for emphasis, Courier Prime for notes and code.
+Type: two families. Space Grotesk for every word (bold caps for the name and titles), Space Mono, the family it was drawn from, for labels, the project lines and the index. No italics anywhere.
 
 ## Editing content
 
-- **Everything on the stage:** `src/app/script.js`. Project links are in `src/app/links.js`, contact links in `src/app/siteData.js`.
-- **Cut-outs** come from The Met's Open Access collection, public domain only. Add one to `scripts/cast/manifest.json`, then run from the repo root:
+- **Everything on the page:** `src/app/script.js`. Project links are in `src/app/links.js`, contact links in `src/app/siteData.js`.
+- **Pictures** come from Wikimedia Commons (CC0 or public domain only) and The Met's Open Access collection (public domain only). Add one to `scripts/cast/manifest.json` (`band: true` for a photograph behind a chapter, anything else is a cut-out for a line), then run from the repo root:
 
   ```
   python -I scripts/cast/fetch.py      # downloads the originals outside the repo; writes src/app/credits.json
-  python -I scripts/cast/cut.py ID     # mattes it and writes public/assets/cast/ID.webp
+  python -I scripts/cast/cut.py ID     # develops it (a cut-out is matted first) into public/assets/cast/ID.webp
   ```
 
-  `cut.py` needs rembg, Pillow, NumPy and SciPy. It also writes a contact sheet of the mattes to check by eye.
-- **Diagrams** are SVGs in `scripts/diagrams/`. `python -I scripts/diagrams/age.py` prints them as old plates into `public/assets/diagrams/` (it needs Chrome), and they hang framed on the set walls.
+  `cut.py` needs rembg, Pillow, NumPy and SciPy. It also writes a contact sheet, each picture before and after, to check by eye. A new cut-out also needs its width in `CHIP_WIDTHS` in `script.js`.
 
 ## Publishing a post
 
-Each post is a folder in `writing/`. Its name becomes the URL (`/portfolio/writing/<folder>/`).
+Posts are published on Substack (https://sirnosh.substack.com). To list one on the page, add a row to the writing section in `src/app/script.js`: date, title, one-line summary, `substack`, and its link.
+
+The first post, "Don't Touch Page One", also still has a page here, so links that were shared before the move keep working. Each such post is a folder in `writing/`. Its name becomes the URL (`/portfolio/writing/<folder>/`).
 
 ```
 writing/my-post/
@@ -53,7 +51,7 @@ summary: One or two sentences, used in the page description and link previews.
 ---
 ```
 
-On push, `scripts/writing-plugin.js` renders each post into its own page in the stage's type and colours, without the React bundle. It also adds the post to the list in the writing scene, newest first. The pages are light only, so a figure that switches palette with `prefers-color-scheme` ships with its dark rules taken out. `npm run dev` serves posts at the same URLs.
+On push, `scripts/writing-plugin.js` renders each post into its own page in the site's type and colours, without the React bundle. The pages are dark only, so a figure that switches palette with `prefers-color-scheme` ships with its dark rules always on. `npm run dev` serves posts at the same URLs.
 
 ## Development
 
@@ -69,4 +67,4 @@ The build uses `base: '/portfolio/'`. Every push to `main` deploys to GitHub Pag
 
 ## Credits
 
-Every picture on the stage is a public-domain object from The Met's Open Access collection. Each one is credited, with a link to its page at The Met, at the foot of the site's index (`src/app/credits.json`). The diagrams are drawn for this site.
+Every photograph and cut-out is CC0 or public domain, from Wikimedia Commons or The Met. Each one is credited, with a link to its source page, at the foot of the site's index (`src/app/credits.json`).

@@ -64,7 +64,7 @@ function Index({ items }) {
 export default function Section({ section }) {
   const opening = section.hero ? (
     <>
-      <h1 className="hero-name" data-reveal>Dev Vyas<span className="stop">.</span></h1>
+      <h1 className="hero-name" data-reveal>Dev Vyas</h1>
       <p className="headline" data-reveal><Rebus text={section.headline} /></p>
       <p className="note" data-reveal>{section.note}</p>
       <Links links={section.links} data-reveal />

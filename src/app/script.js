@@ -58,7 +58,7 @@ export const sections = [
     hero: true,
     band: 'court',
     headline: 'Agents [rope] that act. Evals [justice] that check them.',
-    note: 'Agents and Evals · Johns Hopkins',
+    note: 'Johns Hopkins',
     links: [['GitHub', contact.github], ['LinkedIn', contact.linkedin], ['Email', contact.mailto]],
   },
   {

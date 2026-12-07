@@ -6,8 +6,6 @@
   --gutter: clamp(16px, 4vw, 56px);
   --bar: calc(48px + var(--sat));
   --rule: rgb(236 230 218 / 0.14);
-  /* Cream type glows red at its edges, as film halates round a highlight. */
-  --halation: 0 0 0.08em rgb(255 75 43 / 0.45), 0 0 0.5em rgb(255 75 43 / 0.22);
   color-scheme: dark;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -126,7 +124,7 @@ a:hover {
   grid-column: 1 / span 9;
 }
 
-/* Names and chapter titles: bold caps. Only the name halates. */
+/* Names and chapter titles: bold caps. */
 .hero-name,
 .title {
   margin: 0 0 0.12em;
@@ -134,10 +132,6 @@ a:hover {
   letter-spacing: -0.01em;
   word-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.hero-name {
-  text-shadow: var(--halation);
 }
 
 .title {

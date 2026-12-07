@@ -1,7 +1,7 @@
-/* The page: a dark ground on a twelve-column grid. A chapter opens on a full-bleed photograph band
-   with its title and headline over it; a line of what each project is follows in mono. Motion is quiet: lines rise in once
-   (src/lib/page.js), and bands drift a little slower than the page and come into focus. The bands'
-   grain is still. Reduced motion keeps all of it still. */
+/* The page: a dark ground on a twelve-column grid. It opens on the hero's night court with the name
+   over it; a chapter opens on its number, title and headline, and a line of what each project is
+   follows in mono. Motion is quiet: lines rise in once (src/lib/page.js). The grain is still. Reduced
+   motion keeps all of it still. */
 :root {
   --gutter: clamp(16px, 4vw, 56px);
   --bar: calc(48px + var(--sat));
@@ -66,8 +66,7 @@ a:hover {
   scroll-margin-top: var(--bar);
 }
 
-/* A band: the photograph (or the hero's court), a shade that sinks its foot into the ground, and its
-   grain over both. */
+/* The hero's band: its court, a shade that sinks its foot into the ground, and grain over both. */
 .band {
   position: relative;
   isolation: isolate;
@@ -75,22 +74,9 @@ a:hover {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
   align-content: end;
-  min-height: 78svh;
+  min-height: 100svh;
   overflow: hidden;
   padding: calc(var(--bar) + 10vh) calc(var(--gutter) + var(--sar)) 9vh calc(var(--gutter) + var(--sal));
-}
-
-.band[data-hero] {
-  min-height: 100svh;
-}
-
-.band-photo {
-  position: absolute;
-  inset: -11vh 0;
-  z-index: -2;
-  width: 100%;
-  height: calc(100% + 22vh);
-  object-fit: cover;
 }
 
 /* The hero's night court (src/lib/court.js): a few thousand pixels shown large with hard edges, and a
@@ -118,13 +104,9 @@ a:hover {
   z-index: -1;
   background: var(--film) 0 0 / 256px;
   mix-blend-mode: overlay;
-  opacity: 0.38;
-  pointer-events: none;
-}
-
-/* The court is dark and has its own pixels; less grain keeps its night black. */
-.band[data-hero]::after {
+  /* Light: the court is dark and has its own pixels; less grain keeps its night black. */
   opacity: 0.2;
+  pointer-events: none;
 }
 
 .band::before {
@@ -141,10 +123,6 @@ a:hover {
 
 .band-text {
   position: relative;
-  grid-column: 1 / span 7;
-}
-
-.band[data-hero] .band-text {
   grid-column: 1 / span 9;
 }
 
@@ -162,11 +140,6 @@ a:hover {
 .title {
   font-size: clamp(1.5rem, 3vw, 2.6rem);
   text-wrap: balance;
-}
-
-/* Over a photograph, a feathered shadow under the halation keeps the caps off a bright patch. */
-.band .title {
-  text-shadow: var(--halation), 0 0 0.25em rgb(16 18 22 / 0.55);
 }
 
 .headline {
@@ -193,15 +166,6 @@ a:hover {
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-/* Small red type doesn't hold over a photograph; there it goes cream, on a tab of the ground. */
-.band .label {
-  justify-self: start;
-  width: fit-content;
-  padding: 0.15em 0.5em;
-  background: var(--ground);
-  color: var(--text);
 }
 
 .note {
@@ -371,27 +335,6 @@ a:hover {
   scale: 1;
 }
 
-/* Bands drift at about 0.9 of the page and pull focus as they enter. Browsers without scroll-driven
-   animations show them still. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .band-photo {
-      animation: drift linear both, focus linear both;
-      animation-timeline: view(), view();
-      animation-range: cover, entry 0% cover 50%;
-    }
-  }
-}
-
-@keyframes drift {
-  from { transform: translateY(-10vh); }
-  to { transform: translateY(10vh); }
-}
-
-@keyframes focus {
-  from { filter: blur(8px); }
-  to { filter: none; }
-}
 
 /* The index dialog. */
 .index {
@@ -451,7 +394,6 @@ a:hover {
 /* Phones: one column, and an index entry takes two lines: name and links, then what it is. */
 @media (max-width: 760px) {
   .band-text,
-  .band[data-hero] .band-text,
   .line.big,
   .row-meta,
   .row-body {

@@ -6,15 +6,13 @@ import { contact } from './siteData'
 //           picture always means one word, and the index shows them as a legend. The words stay, so
 //           the pictures are decorative.
 // The chapters run newest first (01 evals … 04 architectures): scrolling down goes into the past.
-// A section has a number and a title (the hero has neither). It can open on a band (a photograph
-// behind its title and headline, or 'court', the hero's night court drawn live by src/lib/court.js),
-// and holds any of: big rebus `lines`, featured `rows` (a rebus line and one line of what the project
-// is) and one-line `index` entries (a name, what it is, links).
+// A section has a number and a title (the hero has neither; it opens on a band, 'court', its night
+// court drawn live by src/lib/court.js), and holds any of: big rebus `lines`, featured `rows` (a rebus
+// line and one line of what the project is) and one-line `index` entries (a name, what it is, links).
 
 const BASE = import.meta.env.BASE_URL
 
-// Photographs and cut-outs (Wikimedia Commons, CC0 or public domain; Justice from The Met), developed
-// by scripts/cast/.
+// Cut-outs (Wikimedia Commons, CC0 or public domain; Justice from The Met), developed by scripts/cast/.
 export const cast = (id) => `${BASE}assets/cast/${id}.webp`
 
 // Each chip's width at the 384 px height cut.py writes, so a line keeps its shape while they load.

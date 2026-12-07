@@ -1,67 +1,6 @@
 {
-  "about": "The pictures: `met` is an object in The Met's Open Access collection (public domain), `commons` a file on Wikimedia Commons (CC0 or public domain). `band: true` is a photograph hung full-bleed behind a chapter's title; anything else is a chip, a small cut-out set inline in a rebus line. `crop` is [left, top, right, bottom] as fractions of the original image (a chip's is applied after matting: it cuts off a bust's museum mount, say). A band's `mirror` flips it left to right; its `motion` is [x, y], how far a moving camera smears it, as fractions of its long side.",
+  "about": "The pictures, each a chip: a small cut-out set inline in a rebus line. `met` is an object in The Met's Open Access collection (public domain), `commons` a file on Wikimedia Commons (CC0 or public domain). `crop` is [left, top, right, bottom] as fractions of the original image, applied after matting (it cuts off a bust's museum mount, say).",
   "assets": [
-    {
-      "id": "fog",
-      "commons": "File:Trees around Brastad soccer arena in fog (4).jpg",
-      "band": true,
-      "role": "band: 04 architectures, streetlamps through trees in fog",
-      "motion": [
-        0.02,
-        0
-      ]
-    },
-    {
-      "id": "streaks",
-      "commons": "File:Speedy traffic at slower sutter speed.jpg",
-      "band": true,
-      "role": "band: 01 evals, light streaks standing like the bars of a chart",
-      "motion": [
-        0,
-        0.015
-      ]
-    },
-    {
-      "id": "trails",
-      "commons": "File:Traffic light trails in LA (Unsplash).jpg",
-      "band": true,
-      "role": "band: 02 agents, a city's light trails at night, seen from above",
-      "motion": [
-        0.015,
-        0
-      ]
-    },
-    {
-      "id": "tram",
-      "commons": "File:Aleksanterinkatu Helsinki at night 2022-09-18 03.jpg",
-      "band": true,
-      "role": "band: 03 reinforcement learning, a tram passing at night on its rails",
-      "motion": [
-        0.02,
-        0
-      ],
-      "mirror": true
-    },
-    {
-      "id": "crossing",
-      "commons": "File:Traffic at night (Unsplash).jpg",
-      "band": true,
-      "role": "band: 05 work, a crossing at night from above",
-      "motion": [
-        0.015,
-        0
-      ]
-    },
-    {
-      "id": "train",
-      "commons": "File:Midnight train (Unsplash).jpg",
-      "band": true,
-      "role": "band: 09 contact, a night train passing a platform",
-      "motion": [
-        0.025,
-        0
-      ]
-    },
     {
       "id": "gpu",
       "commons": "File:NVIDIA-GTX-1070-FoundersEdition-FL.jpg",

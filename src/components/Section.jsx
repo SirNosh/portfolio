@@ -1,5 +1,4 @@
 import { Fragment } from 'react'
-import { cast } from '../app/script'
 import Court from './Court'
 import ExternalLink from './ExternalLink/ExternalLink'
 import Rebus from './Rebus'
@@ -19,23 +18,11 @@ function Links({ links, as = 'p', ...rest }) {
   )
 }
 
-// A picture behind the section's opening lines, under a still layer of grain (film.png): a photograph
-// that moves a little slower than the page and comes into focus as it enters (page.css), or the
-// hero's night court, drawn live.
+// The hero's night court, drawn live behind its opening lines, under a still layer of grain (film.png).
 function Band({ section, children }) {
   return (
     <header className="band" data-hero={section.hero || undefined}>
-      {section.band === 'court' ? (
-        <Court />
-      ) : (
-        <img
-          className="band-photo"
-          src={cast(section.band)}
-          alt=""
-          loading={section.hero ? 'eager' : 'lazy'}
-          fetchPriority={section.hero ? 'high' : undefined}
-        />
-      )}
+      <Court />
       <div className="band-text">{children}</div>
     </header>
   )

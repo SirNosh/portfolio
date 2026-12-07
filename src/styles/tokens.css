@@ -1,5 +1,4 @@
-/* The page's colours and type (src/styles/page.css). Writing pages inline this file too
-   (scripts/writing-plugin.js, src/styles/post.css). */
+/* The page's colours and type (src/styles/page.css). */
 :root {
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);

@@ -1,24 +1,16 @@
 """Develop the pictures fetched by fetch.py into public/assets/cast/, with halation and grain.
 
-For each asset in manifest.json, one of two kinds:
-  band   a photograph hung full-bleed behind a chapter's title: the manifest's `crop` (fractions of the
-         original) frames it, `mirror` flips it (to put its dark side behind the title, on the left),
-         `motion` ([x, y], fractions of the long side) smears it as a moving camera
-         would; graded, developed, 2000 px on the long side, webp.
-         Its grain isn't baked in: film.png lies over it on the page (baked noise would triple the file).
-  chip   a small cut-out set inline in a rebus line:
-           matte  rembg with BiRefNet (IS-Net if it can't load); alphas are cached beside the originals
-           crop   after matting (it cuts off a bust's museum mount, say)
-           clean  edge colours pulled from the opaque interior, so a dark museum backdrop doesn't ring it
-           trim   to the alpha's bounding box, then padded so the glow has room
-           grade, develop, then grain baked in; the object 320 px tall, webp with alpha
+Each asset in manifest.json is a chip, a small cut-out set inline in a rebus line:
+  matte  rembg with BiRefNet (IS-Net if it can't load); alphas are cached beside the originals
+  crop   after matting (it cuts off a bust's museum mount, say)
+  clean  edge colours pulled from the opaque interior, so a dark museum backdrop doesn't ring it
+  trim   to the alpha's bounding box, then padded so the glow has room
+  grade, develop, then grain baked in; the object 320 px tall, webp with alpha
 develop, in linear light:
-  motion    a band's box blur along x and y, before anything glows, so the glow follows the smear
-  tone      a band's shadows are tinted teal-navy, its highlights keep their colour; a chip loses a
-            fifth of its colour
+  tone      a fifth of the colour goes
   diffusion a wide blur of the whole picture mixed in, like a mist filter
   halation  the highlights, blurred at 1% and 3% of the long side, tinted red-orange and added back
-Also bakes film.png (the bands' grain) and a contact sheet: each
+Also bakes film.png (the hero's grain) and a contact sheet: each
 original next to its result on bone paper and on the page's dark ground.
 
 Run from the repo root:  python -I scripts/cast/cut.py [ID ...]      (needs rembg, Pillow, numpy, scipy)
@@ -30,25 +22,22 @@ import zlib
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
-from scipy.ndimage import gaussian_filter, uniform_filter1d
+from PIL import Image
+from scipy.ndimage import gaussian_filter
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "public" / "assets" / "cast"
 RAW = Path(os.environ.get("CAST_RAW", r"C:\Users\devya\cast-raw\full"))
 SHEET = RAW.parent / "sheet.jpg"
 WORKING = 2048
-BAND = 2000
 CHIP = 320
 PAD = 0.1  # a chip's transparent margin for its glow, as a fraction of the object's height, each side
 
 LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
-SHADE = np.array([0x0c, 0x2a, 0x33], dtype=np.float32) / 255  # the teal-navy a band's shadows move to
 HALATION = np.array([1.0, 0.25, 0.08], dtype=np.float32)
 HIGHLIGHTS = (0.55, 0.9)  # the luminance range (linear) that halates, from none to full
-SHADOWS = 0.6  # how far a band's deepest shadows move to SHADE
 BLOOM, BLOOM_RADIUS = 0.18, 0.02
-STRENGTH = {"band": 1.2, "chip": 0.8}
+STRENGTH = 0.8
 GRAIN = 0.045  # a chip's baked grain, in display units at full strength (the midtones)
 
 
@@ -105,37 +94,27 @@ def smoothstep(low, high, x):
     return t * t * (3 - 2 * t)
 
 
-def develop(array, kind, motion=None):
-    """Motion, tone, diffusion and halation, in linear light. `array` is sRGB, RGB or straight RGBA,
-    0 to 1."""
+def develop(array):
+    """Tone, diffusion and halation, in linear light. `array` is sRGB, straight RGBA, 0 to 1."""
     rgb = array[..., :3]
-    alpha = array[..., 3] if array.shape[-1] == 4 else np.ones(rgb.shape[:2], dtype=np.float32)
+    alpha = array[..., 3]
     light = linear(rgb)
     long_side = max(alpha.shape)
-    for axis, fraction in zip((1, 0), motion or ()):
-        if fraction:
-            light = uniform_filter1d(light, round(fraction * long_side), axis=axis, mode="nearest")
     luma = light @ LUMA
-    if kind == "band":  # weighted to the shadows, so the colour of the lights survives
-        light = light + (linear(SHADE) - light) * (SHADOWS * (1 - encode(luma)) ** 2)[..., None]
-    else:
-        light = light + (luma[..., None] - light) * 0.2
-    edge = "nearest" if kind == "band" else "constant"  # a chip's glow spreads into its transparent margin
+    light = light + (luma[..., None] - light) * 0.2
 
-    def blur(x, fraction):
+    def blur(x, fraction):  # the glow spreads into the transparent margin
         sigma = fraction * long_side
-        return gaussian_filter(x, (sigma, sigma, 0) if x.ndim == 3 else sigma, mode=edge)
+        return gaussian_filter(x, (sigma, sigma, 0) if x.ndim == 3 else sigma, mode="constant")
 
     # Premultiplied, so a chip's colour and its alpha spread together.
     light = light * alpha[..., None]
     light = light + (blur(light, BLOOM_RADIUS) - light) * BLOOM
     alpha = alpha + (blur(alpha, BLOOM_RADIUS) - alpha) * BLOOM
     # Halation: light through the emulsion, back off the base, into the red layer round each highlight.
-    highlights = smoothstep(*HIGHLIGHTS, luma) * (array[..., 3] if array.shape[-1] == 4 else 1)
+    highlights = smoothstep(*HIGHLIGHTS, luma) * array[..., 3]
     glow = 0.6 * blur(highlights, 0.01) + 0.4 * blur(highlights, 0.03)
-    light = light + glow[..., None] * HALATION * STRENGTH[kind]
-    if kind == "band":
-        return encode(light)
+    light = light + glow[..., None] * HALATION * STRENGTH
     alpha = np.clip(np.maximum(alpha, light.max(-1)), 0, 1)
     return np.concatenate([encode(light / np.maximum(alpha, 1e-4)[..., None]), alpha[..., None]], -1)
 
@@ -151,7 +130,7 @@ def bake_grain(array, seed):
 
 
 def to_image(array):
-    return Image.fromarray((np.clip(array, 0, 1) * 255).round().astype(np.uint8), "RGBA" if array.shape[-1] == 4 else "RGB")
+    return Image.fromarray((np.clip(array, 0, 1) * 255).round().astype(np.uint8), "RGBA")
 
 
 def matte(asset, image, matting):
@@ -176,35 +155,27 @@ def cut(asset, matting):
     image = Image.open(original(asset)).convert("RGB")
     image.thumbnail((WORKING, WORKING), Image.LANCZOS)
     path = OUT / f"{asset['id']}.webp"
-    if asset.get("band"):
-        band = crop(image, asset.get("crop"))
-        if asset.get("mirror"):
-            band = ImageOps.mirror(band)
-        band.thumbnail((BAND, BAND), Image.LANCZOS)
-        result = to_image(develop(grade(np.asarray(band, dtype=np.float32) / 255), "band", asset.get("motion")))
-        result.save(path, "WEBP", quality=72, method=6)
-    else:
-        cutout = image.copy()
-        cutout.putalpha(matte(asset, image, matting))
-        array = clean(crop(cutout, asset.get("crop")))
-        rows, cols = np.where(array[..., 3] > 0.03)
-        array = array[rows.min():rows.max() + 1, cols.min():cols.max() + 1]
-        # Developed at twice the output size, with a transparent margin for the glow.
-        chip = to_image(array)
-        chip.thumbnail((chip.width, 2 * CHIP), Image.LANCZOS)
-        pad = round(PAD * chip.height)
-        padded = Image.new("RGBA", (chip.width + 2 * pad, chip.height + 2 * pad))
-        padded.paste(chip, (pad, pad))
-        result = to_image(develop(grade(np.asarray(padded, dtype=np.float32) / 255), "chip"))
-        result = result.resize((round(result.width / 2), round(result.height / 2)), Image.LANCZOS)
-        result = to_image(bake_grain(np.asarray(result, dtype=np.float32) / 255, zlib.crc32(asset["id"].encode())))
-        result.save(path, "WEBP", quality=80, method=6)
+    cutout = image.copy()
+    cutout.putalpha(matte(asset, image, matting))
+    array = clean(crop(cutout, asset.get("crop")))
+    rows, cols = np.where(array[..., 3] > 0.03)
+    array = array[rows.min():rows.max() + 1, cols.min():cols.max() + 1]
+    # Developed at twice the output size, with a transparent margin for the glow.
+    chip = to_image(array)
+    chip.thumbnail((chip.width, 2 * CHIP), Image.LANCZOS)
+    pad = round(PAD * chip.height)
+    padded = Image.new("RGBA", (chip.width + 2 * pad, chip.height + 2 * pad))
+    padded.paste(chip, (pad, pad))
+    result = to_image(develop(grade(np.asarray(padded, dtype=np.float32) / 255)))
+    result = result.resize((round(result.width / 2), round(result.height / 2)), Image.LANCZOS)
+    result = to_image(bake_grain(np.asarray(result, dtype=np.float32) / 255, zlib.crc32(asset["id"].encode())))
+    result.save(path, "WEBP", quality=80, method=6)
     print(f"{asset['id']}: {result.width}x{result.height}, {path.stat().st_size // 1024} KB")
     return image, result
 
 
 def film():
-    """The bands' grain: fine and coarse clumps together, tiling seamlessly (the blurs wrap)."""
+    """The hero's grain: fine and coarse clumps together, tiling seamlessly (the blurs wrap)."""
     rng = np.random.default_rng(11)
     fine = gaussian_filter(rng.normal(0, 1, (256, 256)), 0.7, mode="wrap")
     coarse = gaussian_filter(np.kron(rng.normal(0, 1, (128, 128)), np.ones((2, 2))), 1.1, mode="wrap")

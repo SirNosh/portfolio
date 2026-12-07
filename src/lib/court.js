@@ -207,13 +207,15 @@ function paint(view, now) {
         bl += under[2] * k
       }
 
-      // Haze in the beam, in three dithered steps.
+      // Haze in the beam, in three dithered steps. It fades out over the top third of the frame, so
+      // the court rises out of the page's ground instead of starting at an edge (the page's foot runs
+      // into the copy of it).
       const ax = x - sxl
       const ay = y - syl
       const along = (ax * ux + ay * uy) / ul
       const off = Math.abs(ax * uy - ay * ux) / ul
       const width = 0.03 * W + 0.2 * along
-      const haze = 0.045 * steps(Math.exp(-((off / width) ** 2)) * Math.min(1, along / (0.6 * ul)), 3, px, py)
+      const haze = 0.045 * steps(Math.exp(-((off / width) ** 2)) * Math.min(1, along / (0.6 * ul)) * ease(y / (0.35 * H)), 3, px, py)
       r += BEAM[0] * haze
       g += BEAM[1] * haze
       bl += BEAM[2] * haze
@@ -348,7 +350,7 @@ function paint(view, now) {
       const px = Math.floor(sxl + (ux * along - uy * off) / ul)
       const py = Math.floor(syl + (uy * along + ux * off) / ul)
       if (px < 0 || py < 0 || px >= W || py >= H) continue
-      const lit = 0.1 + 0.2 * (0.5 + 0.5 * Math.sin(1.7 * t + 9 * hash(m, 5)))
+      const lit = (0.1 + 0.2 * (0.5 + 0.5 * Math.sin(1.7 * t + 9 * hash(m, 5)))) * ease((py + 0.5) / (0.35 * H))
       const j = 4 * (py * W + px)
       data[j] += 255 * lit
       data[j + 1] += 240 * lit

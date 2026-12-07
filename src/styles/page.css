@@ -201,7 +201,7 @@ a:hover {
 }
 
 .line.big {
-  grid-column: 3 / span 9;
+  grid-column: 1 / span 9;
   margin-bottom: 0.35em;
   font-size: clamp(1.6rem, 3.2vw, 2.9rem);
   line-height: 1.08;

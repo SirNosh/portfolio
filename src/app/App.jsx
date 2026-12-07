@@ -4,8 +4,8 @@ import Section from '../components/Section'
 import { usePage } from '../lib/page'
 import { pictures, sections } from './script'
 
-// Every section as a jump link, then the pictures as a legend. A jump link shuts the dialog and the
-// page jumps, with no scrolling in between.
+// Every section as a jump link (a title's picture stays out of the list), then the pictures as a
+// legend. A jump link shuts the dialog and the page jumps, with no scrolling in between.
 function Index({ dialog }) {
   const shut = (event) => {
     if (event.target === dialog.current || event.target.closest('a[href^="#"]')) dialog.current.close()
@@ -18,7 +18,7 @@ function Index({ dialog }) {
       <nav aria-label="Sections">
         <ol>
           {sections.filter((section) => section.title).map((section) => (
-            <li key={section.id}><a href={`#${section.id}`}>{section.number} — {section.title}</a></li>
+            <li key={section.id}><a href={`#${section.id}`}>{section.number} — {section.title.replace(/\s*\[[^\]]+\]/g, '')}</a></li>
           ))}
         </ol>
       </nav>

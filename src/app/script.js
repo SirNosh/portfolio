@@ -30,6 +30,7 @@ export const CHIP_WIDTHS = {
   blocks: 452,
   wheel: 324,
   iphone: 225,
+  typewriter: 442,
   airmail: 534,
 }
 
@@ -47,6 +48,7 @@ export const pictures = {
   blocks: { chip: 'blocks', word: 'childhood' },
   wheel: { chip: 'wheel', word: 'tire' },
   iphone: { chip: 'iphone', word: 'camera' },
+  typewriter: { chip: 'typewriter', word: 'writing' },
   airmail: { chip: 'airmail', word: 'hello' },
 }
 
@@ -338,7 +340,7 @@ export const sections = [
   {
     id: 'writing',
     number: '07',
-    title: 'Writing',
+    title: 'Writing [typewriter]',
     // Posts live on Substack now (sirnosh.substack.com).
     index: [
       {

@@ -100,6 +100,11 @@
       "id": "cookie",
       "commons": "File:Chocolate chip cookie.jpg",
       "role": "reward: a chocolate chip cookie"
+    },
+    {
+      "id": "typewriter",
+      "commons": "File:Olivetti Lettera 22 by LjL.jpeg",
+      "role": "writing: an Olivetti Lettera 22, three-quarter view"
     }
   ]
 }

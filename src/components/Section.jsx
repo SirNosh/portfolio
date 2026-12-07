@@ -72,7 +72,7 @@ export default function Section({ section }) {
   ) : (
     <>
       <p className="label" data-reveal>{section.number}</p>
-      <h2 className="title" data-reveal>{section.title}</h2>
+      <h2 className="title" data-reveal><Rebus text={section.title} /></h2>
       {section.headline && <p className="headline" data-reveal><Rebus text={section.headline} /></p>}
       {section.note && <p className="note" data-reveal>{section.note}</p>}
       {section.links && <Links links={section.links} data-reveal />}

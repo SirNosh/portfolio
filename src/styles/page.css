@@ -43,7 +43,7 @@ a:hover {
 }
 
 .wordmark {
-  font: 700 17px/1 var(--caps);
+  font: 400 17px/1 var(--caps);
   letter-spacing: 0.02em;
   text-decoration: none;
 }
@@ -124,11 +124,11 @@ a:hover {
   grid-column: 1 / span 9;
 }
 
-/* Names and chapter titles: bold caps. */
+/* Names and chapter titles: heavy caps (Peace Sans, at its one weight). */
 .hero-name,
 .title {
   margin: 0 0 0.12em;
-  font: 700 clamp(2.8rem, 9vw, 7.5rem)/0.86 var(--caps);
+  font: 400 clamp(2.8rem, 9vw, 7.5rem)/0.86 var(--caps);
   letter-spacing: -0.01em;
   word-spacing: 0.1em;
   text-transform: uppercase;

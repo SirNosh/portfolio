@@ -16,7 +16,7 @@ One dark scrolling page, newest work first. It opens on a hyper-pixelated night 
 
 React 19 · Vite
 
-Type: two families. Space Grotesk for every word (bold caps for the name and titles), Space Mono, the family it was drawn from, for labels, the project lines and the index. No italics anywhere.
+Type: three families. Peace Sans for the name and titles (heavy caps), Open Sauce Sans for the lines, Space Mono for labels, the project lines and the index. Peace Sans and Open Sauce Sans are SIL OFL fonts served from the site (Fontsource packages); Space Mono comes from Google Fonts. No italics anywhere.
 
 ## Editing content
 

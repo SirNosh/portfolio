@@ -5,10 +5,10 @@
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
 
-  /* Two families: Space Grotesk for every word (bold caps for names and chapter titles), Space Mono,
-     the family it was drawn from, for labels, the project lines and the index. No italics anywhere. */
-  --caps: "Space Grotesk", "Arial Black", sans-serif;
-  --sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  /* Three families: Peace Sans for the name and chapter titles (heavy caps; it has one weight), Open
+     Sauce Sans for the lines, Space Mono for labels, the project lines and the index. No italics. */
+  --caps: "Peace Sans", "Arial Black", sans-serif;
+  --sans: "Open Sauce Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "Space Mono", ui-monospace, Consolas, monospace;
 
   /* A navy-black ground, cream text and underlines, a dimmer cream for what's secondary (6.9:1), and

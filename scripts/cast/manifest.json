@@ -1,5 +1,5 @@
 {
-  "about": "The pictures, each a chip: a small cut-out set inline in a rebus line. `met` is an object in The Met's Open Access collection (public domain), `commons` a file on Wikimedia Commons (CC0 or public domain). `crop` is [left, top, right, bottom] as fractions of the original image, applied after matting (it cuts off a bust's museum mount, say).",
+  "about": "The pictures, each a chip: a small cut-out set inline in a rebus line. `met` is an object in The Met's Open Access collection (public domain), `commons` a file on Wikimedia Commons (CC0 or public domain), `drawn` an SVG drawn for this site, beside the scripts. `crop` is [left, top, right, bottom] as fractions of the original image, applied after matting (it cuts off a bust's museum mount, say).",
   "assets": [
     {
       "id": "gpu",
@@ -12,9 +12,15 @@
       "role": "evals: Justice with her scales"
     },
     {
+      "id": "transformer",
+      "drawn": "transformer.svg",
+      "halation": 0.2,
+      "role": "agents: the Transformer, after Figure 1 of “Attention Is All You Need”"
+    },
+    {
       "id": "rope",
       "commons": "File:Cordage chantier de l'Hermione Rochefort sur Mer.jpg",
-      "role": "harness, agents: a coil of hemp rope, stored"
+      "role": "harness: a coil of hemp rope, stored"
     },
     {
       "id": "mortarboard",

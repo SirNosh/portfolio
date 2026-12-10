@@ -12,12 +12,14 @@ import { contact } from './siteData'
 
 const BASE = import.meta.env.BASE_URL
 
-// Cut-outs (Wikimedia Commons, CC0 or public domain; Justice from The Met), developed by scripts/cast/.
+// Cut-outs (Wikimedia Commons, CC0 or public domain; Justice from The Met; the Transformer drawn for this
+// site), developed by scripts/cast/.
 export const cast = (id) => `${BASE}assets/cast/${id}.webp`
 
 // Each chip's width at the 384 px height cut.py writes, so a line keeps its shape while they load.
 export const CHIP_WIDTHS = {
   gpu: 520,
+  transformer: 280,
   rope: 388,
   justice: 212,
   spanners: 500,
@@ -36,7 +38,8 @@ export const CHIP_WIDTHS = {
 
 export const pictures = {
   gpu: { chip: 'gpu', word: 'compute' },
-  rope: { chip: 'rope', word: 'harness, agents' },
+  transformer: { chip: 'transformer', word: 'agents' },
+  rope: { chip: 'rope', word: 'harness' },
   justice: { chip: 'justice', word: 'evals' },
   experts: { chip: 'spanners', word: 'experts' },
   pages: { chip: 'paperback', word: 'pages, papers' },
@@ -57,7 +60,7 @@ export const sections = [
     id: 'top',
     hero: true,
     band: 'court',
-    headline: 'Agents [rope] that act. Evals [justice] that check them.',
+    headline: 'Agents [transformer] that act. Evals [justice] that check them.',
     note: 'Johns Hopkins',
     links: [['GitHub', contact.github], ['LinkedIn', contact.linkedin], ['Email', contact.mailto]],
   },

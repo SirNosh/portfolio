@@ -1,5 +1,6 @@
 """Fetch the cast: each asset in manifest.json, from The Met's Open Access API (`met`) or from
-Wikimedia Commons (`commons`, a file title).
+Wikimedia Commons (`commons`, a file title). A picture drawn for the site (`drawn`, an SVG beside this
+script) is rendered instead, by Chrome through Playwright, with its transparent ground kept.
 
 Refuses anything the Met doesn't mark public domain, and any Commons file that isn't CC0 or public
 domain.
@@ -52,14 +53,29 @@ def commons(asset):
     return info.get("thumburl") or info["url"]
 
 
+def draw(asset):
+    from playwright.sync_api import sync_playwright
+    path = RAW / f"{asset['id']}.png"  # as cut.py's original()
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel="chrome")
+        page = browser.new_page(device_scale_factor=3)
+        page.goto((HERE / asset["drawn"]).as_uri())
+        page.locator("svg").screenshot(path=path, omit_background=True)
+        browser.close()
+    return path
+
+
 def main():
     RAW.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
     for asset in manifest["assets"]:
-        image = commons(asset) if "commons" in asset else met(asset)
-        path = RAW / f"{asset.get('met', asset['id'])}.jpg"  # as cut.py's original()
-        if not path.exists():
-            path.write_bytes(get(image))
+        if "drawn" in asset:
+            path = draw(asset)
+        else:
+            image = commons(asset) if "commons" in asset else met(asset)
+            path = RAW / f"{asset.get('met', asset['id'])}.jpg"  # as cut.py's original()
+            if not path.exists():
+                path.write_bytes(get(image))
         print(f"{asset['id']}: {path.stat().st_size // 1024} KB")
 
 

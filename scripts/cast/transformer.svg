@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="690" viewBox="0 110 540 690" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle">
+  <!-- "agents": the Transformer (encoder left, decoder right), drawn for this site after the layout and
+       colours of Figure 1 in "Attention Is All You Need". fetch.py renders it; its ground stays transparent. -->
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#555"/>
+    </marker>
+  </defs>
+  <style>
+    .stack { fill: #ececec; stroke: #555; stroke-width: 2 }
+    .box { stroke: #222; stroke-width: 1.6 }
+    .wire { fill: none; stroke: #555; stroke-width: 2; marker-end: url(#head) }
+    .attention { fill: #fbd29c }
+    .norm { fill: #f2f5a9 }
+    .forward { fill: #b7e1f4 }
+    .embedding { fill: #f7c6cb }
+    .linear { fill: #d4d5f2 }
+    .softmax { fill: #c4e8c2 }
+    .node { fill: #fff; stroke: #222; stroke-width: 1.6 }
+    text { fill: #111 }
+  </style>
+
+  <rect class="stack" x="45" y="420" width="210" height="245" rx="16"/>
+  <rect class="stack" x="285" y="290" width="210" height="375" rx="16"/>
+
+  <!-- Wires first, so the boxes sit on them. -->
+  <path class="wire" d="M150 790V762M390 790V762"/>
+  <path class="wire" d="M150 720V703M390 720V703"/>
+  <path class="wire" d="M113 690H137M427 690H403"/>
+  <path class="wire" d="M150 678V646M105 655V646M195 655V646M390 678V646M345 655V646M435 655V646"/>
+  <path d="M105 655H195M345 655H435" fill="none" stroke="#555" stroke-width="2"/>
+  <path class="wire" d="M150 662H55V572H64M390 662H485V572H476"/>
+  <path class="wire" d="M150 600V585M150 560V526M150 480V465M390 600V585M390 430V396M390 350V335M390 310V256M390 225V196M390 165V122"/>
+  <path class="wire" d="M150 545H55V452H64M390 412H485V322H476"/>
+  <path class="wire" d="M390 560V545H440V516M440 545H485V442H476"/>
+  <path class="wire" d="M150 440V400H268V530H360V516M330 530V516"/>
+
+  <rect class="box embedding" x="65" y="720" width="170" height="40"/>
+  <text x="150" y="745">Input Embedding</text>
+  <rect class="box embedding" x="305" y="720" width="170" height="40"/>
+  <text x="390" y="745">Output Embedding</text>
+
+  <circle class="node" cx="150" cy="690" r="12"/>
+  <path d="M142 690H158M150 682V698" stroke="#222" stroke-width="1.6"/>
+  <circle class="node" cx="390" cy="690" r="12"/>
+  <path d="M382 690H398M390 682V698" stroke="#222" stroke-width="1.6"/>
+  <circle class="node" cx="95" cy="690" r="18"/>
+  <path d="M81 690c4.7-14 9.3-14 14 0s9.3 14 14 0" fill="none" stroke="#222" stroke-width="1.6"/>
+  <circle class="node" cx="445" cy="690" r="18"/>
+  <path d="M431 690c4.7-14 9.3-14 14 0s9.3 14 14 0" fill="none" stroke="#222" stroke-width="1.6"/>
+
+  <rect class="box attention" x="65" y="600" width="170" height="45"/>
+  <text x="150" y="619">Multi-Head<tspan x="150" dy="17">Attention</tspan></text>
+  <rect class="box norm" x="65" y="560" width="170" height="24"/>
+  <text x="150" y="577">Add &amp; Norm</text>
+  <rect class="box forward" x="65" y="480" width="170" height="45"/>
+  <text x="150" y="499">Feed<tspan x="150" dy="17">Forward</tspan></text>
+  <rect class="box norm" x="65" y="440" width="170" height="24"/>
+  <text x="150" y="457">Add &amp; Norm</text>
+
+  <rect class="box attention" x="305" y="600" width="170" height="45"/>
+  <text x="390" y="619">Masked Multi-Head<tspan x="390" dy="17">Attention</tspan></text>
+  <rect class="box norm" x="305" y="560" width="170" height="24"/>
+  <text x="390" y="577">Add &amp; Norm</text>
+  <rect class="box attention" x="305" y="470" width="170" height="45"/>
+  <text x="390" y="489">Multi-Head<tspan x="390" dy="17">Attention</tspan></text>
+  <rect class="box norm" x="305" y="430" width="170" height="24"/>
+  <text x="390" y="447">Add &amp; Norm</text>
+  <rect class="box forward" x="305" y="350" width="170" height="45"/>
+  <text x="390" y="369">Feed<tspan x="390" dy="17">Forward</tspan></text>
+  <rect class="box norm" x="305" y="310" width="170" height="24"/>
+  <text x="390" y="327">Add &amp; Norm</text>
+
+  <rect class="box linear" x="305" y="225" width="170" height="30"/>
+  <text x="390" y="245">Linear</text>
+  <rect class="box softmax" x="305" y="165" width="170" height="30"/>
+  <text x="390" y="185">Softmax</text>
+</svg>

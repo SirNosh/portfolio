@@ -1,7 +1,8 @@
 """Develop the pictures fetched by fetch.py into public/assets/cast/, with halation and grain.
 
 Each asset in manifest.json is a chip, a small cut-out set inline in a rebus line:
-  matte  rembg with BiRefNet (IS-Net if it can't load); alphas are cached beside the originals
+  matte  rembg with BiRefNet (IS-Net if it can't load); alphas are cached beside the originals.
+         A drawn picture keeps its own alpha.
   crop   after matting (it cuts off a bust's museum mount, say)
   clean  edge colours pulled from the opaque interior, so a dark museum backdrop doesn't ring it
   trim   to the alpha's bounding box, then padded so the glow has room
@@ -10,6 +11,7 @@ develop, in linear light:
   tone      a fifth of the colour goes
   diffusion a wide blur of the whole picture mixed in, like a mist filter
   halation  the highlights, blurred at 1% and 3% of the long side, tinted red-orange and added back
+            (an asset's `halation` sets its strength: a drawing is all highlight, so it takes less)
 Also bakes film.png (the hero's grain) and a contact sheet: each
 original next to its result on bone paper and on the page's dark ground.
 
@@ -94,7 +96,7 @@ def smoothstep(low, high, x):
     return t * t * (3 - 2 * t)
 
 
-def develop(array):
+def develop(array, strength=STRENGTH):
     """Tone, diffusion and halation, in linear light. `array` is sRGB, straight RGBA, 0 to 1."""
     rgb = array[..., :3]
     alpha = array[..., 3]
@@ -114,7 +116,7 @@ def develop(array):
     # Halation: light through the emulsion, back off the base, into the red layer round each highlight.
     highlights = smoothstep(*HIGHLIGHTS, luma) * array[..., 3]
     glow = 0.6 * blur(highlights, 0.01) + 0.4 * blur(highlights, 0.03)
-    light = light + glow[..., None] * HALATION * STRENGTH
+    light = light + glow[..., None] * HALATION * strength
     alpha = np.clip(np.maximum(alpha, light.max(-1)), 0, 1)
     return np.concatenate([encode(light / np.maximum(alpha, 1e-4)[..., None]), alpha[..., None]], -1)
 
@@ -147,16 +149,20 @@ def matte(asset, image, matting):
 
 
 def original(asset):
-    """Where fetch.py put the asset's original: by Met object id, or by asset id for Commons files."""
+    """Where fetch.py put the asset's original: by Met object id, by asset id for Commons files, or
+    a drawn picture's render."""
+    if "drawn" in asset:
+        return RAW / f"{asset['id']}.png"
     return RAW / f"{asset.get('met', asset['id'])}.jpg"
 
 
 def cut(asset, matting):
-    image = Image.open(original(asset)).convert("RGB")
-    image.thumbnail((WORKING, WORKING), Image.LANCZOS)
+    source = Image.open(original(asset)).convert("RGBA")
+    source.thumbnail((WORKING, WORKING), Image.LANCZOS)
+    image = source.convert("RGB")
     path = OUT / f"{asset['id']}.webp"
     cutout = image.copy()
-    cutout.putalpha(matte(asset, image, matting))
+    cutout.putalpha(source.getchannel("A") if "drawn" in asset else matte(asset, image, matting))
     array = clean(crop(cutout, asset.get("crop")))
     rows, cols = np.where(array[..., 3] > 0.03)
     array = array[rows.min():rows.max() + 1, cols.min():cols.max() + 1]
@@ -166,7 +172,7 @@ def cut(asset, matting):
     pad = round(PAD * chip.height)
     padded = Image.new("RGBA", (chip.width + 2 * pad, chip.height + 2 * pad))
     padded.paste(chip, (pad, pad))
-    result = to_image(develop(grade(np.asarray(padded, dtype=np.float32) / 255)))
+    result = to_image(develop(grade(np.asarray(padded, dtype=np.float32) / 255), asset.get("halation", STRENGTH)))
     result = result.resize((round(result.width / 2), round(result.height / 2)), Image.LANCZOS)
     result = to_image(bake_grain(np.asarray(result, dtype=np.float32) / 255, zlib.crc32(asset["id"].encode())))
     result.save(path, "WEBP", quality=80, method=6)

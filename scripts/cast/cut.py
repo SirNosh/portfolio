@@ -2,7 +2,7 @@
 
 Each asset in manifest.json is a chip, a small cut-out set inline in a rebus line:
   matte  rembg with BiRefNet (IS-Net if it can't load); alphas are cached beside the originals.
-         A drawn picture keeps its own alpha.
+         A PNG original (a drawing, a logo) keeps its own alpha.
   crop   after matting (it cuts off a bust's museum mount, say)
   clean  edge colours pulled from the opaque interior, so a dark museum backdrop doesn't ring it
   trim   to the alpha's bounding box, then padded so the glow has room
@@ -149,11 +149,10 @@ def matte(asset, image, matting):
 
 
 def original(asset):
-    """Where fetch.py put the asset's original: by Met object id, by asset id for Commons files, or
-    a drawn picture's render."""
-    if "drawn" in asset:
-        return RAW / f"{asset['id']}.png"
-    return RAW / f"{asset.get('met', asset['id'])}.jpg"
+    """Where fetch.py put the asset's original: by Met object id, or by asset id for the rest; a PNG if
+    it has its own transparent ground."""
+    png = RAW / f"{asset['id']}.png"
+    return png if png.exists() else RAW / f"{asset.get('met', asset['id'])}.jpg"
 
 
 def cut(asset, matting):
@@ -162,7 +161,7 @@ def cut(asset, matting):
     image = source.convert("RGB")
     path = OUT / f"{asset['id']}.webp"
     cutout = image.copy()
-    cutout.putalpha(source.getchannel("A") if "drawn" in asset else matte(asset, image, matting))
+    cutout.putalpha(source.getchannel("A") if original(asset).suffix == ".png" else matte(asset, image, matting))
     array = clean(crop(cutout, asset.get("crop")))
     rows, cols = np.where(array[..., 3] > 0.03)
     array = array[rows.min():rows.max() + 1, cols.min():cols.max() + 1]

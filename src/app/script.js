@@ -13,7 +13,7 @@ import { contact } from './siteData'
 const BASE = import.meta.env.BASE_URL
 
 // Cut-outs (Wikimedia Commons, CC0 or public domain; Justice from The Met; the Transformer drawn for this
-// site), developed by scripts/cast/.
+// site; the Blue Jay, Hopkins' mascot, from its athletics logo), developed by scripts/cast/.
 export const cast = (id) => `${BASE}assets/cast/${id}.webp`
 
 // Each chip's width at the 384 px height cut.py writes, so a line keeps its shape while they load.
@@ -25,6 +25,7 @@ export const CHIP_WIDTHS = {
   spanners: 500,
   paperback: 810,
   mortarboard: 322,
+  'blue-jay': 379,
   moka: 256,
   'piggy-bank': 384,
   knight: 173,
@@ -44,6 +45,7 @@ export const pictures = {
   experts: { chip: 'spanners', word: 'experts' },
   pages: { chip: 'paperback', word: 'pages, papers' },
   mortarboard: { chip: 'mortarboard', word: 'master’s' },
+  jay: { chip: 'blue-jay', word: 'Johns Hopkins' },
   moka: { chip: 'moka', word: 'brewing' },
   piggy: { chip: 'piggy-bank', word: 'cache' },
   knight: { chip: 'knight', word: 'games' },
@@ -68,7 +70,7 @@ export const sections = [
     id: 'about',
     title: 'Who I am',
     lines: [
-      'A master’s [mortarboard] at Johns Hopkins.',
+      'A master’s [mortarboard] at Johns Hopkins [jay].',
       'Two papers out. Four more brewing [moka].',
       'Tokens [piggy] cached: as many as possible.',
     ],

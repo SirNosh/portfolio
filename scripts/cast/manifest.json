@@ -1,5 +1,5 @@
 {
-  "about": "The pictures, each a chip: a small cut-out set inline in a rebus line. `met` is an object in The Met's Open Access collection (public domain), `commons` a file on Wikimedia Commons (CC0 or public domain), `drawn` an SVG drawn for this site, beside the scripts. `crop` is [left, top, right, bottom] as fractions of the original image, applied after matting (it cuts off a bust's museum mount, say).",
+  "about": "The pictures, each a chip: a small cut-out set inline in a rebus line. `met` is an object in The Met's Open Access collection (public domain), `commons` a file on Wikimedia Commons (CC0 or public domain), `wikipedia` a file on English Wikipedia, `licence` a licence other than CC0 or public domain, accepted by the user for that one asset, `drawn` an SVG drawn for this site, beside the scripts. `crop` is [left, top, right, bottom] as fractions of the original image, applied after matting (it cuts off a bust's museum mount, say).",
   "assets": [
     {
       "id": "gpu",
@@ -32,6 +32,13 @@
         0.655,
         0.71
       ]
+    },
+    {
+      "id": "blue-jay",
+      "wikipedia": "File:Johns Hopkins Blue Jays.svg",
+      "licence": "Fair use",
+      "halation": 0.2,
+      "role": "Johns Hopkins: the Blue Jay, the university's mascot, from its athletics logo (not free; the user's call, 2026-12-10)"
     },
     {
       "id": "paperback",

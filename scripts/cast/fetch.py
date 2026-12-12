@@ -1,9 +1,10 @@
 """Fetch the cast: each asset in manifest.json, from The Met's Open Access API (`met`) or from
-Wikimedia Commons (`commons`, a file title). A picture drawn for the site (`drawn`, an SVG beside this
+Wikimedia Commons (`commons`, a file title) or English Wikipedia (`wikipedia`, a file title). A picture drawn for the site (`drawn`, an SVG beside this
 script) is rendered instead, by Chrome through Playwright, with its transparent ground kept.
 
-Refuses anything the Met doesn't mark public domain, and any Commons file that isn't CC0 or public
-domain.
+Refuses anything the Met doesn't mark public domain, and any wiki file that isn't CC0 or public
+domain, unless the asset names its licence (`licence`, as the Hopkins mascot does). An SVG comes as a
+PNG render, its transparent ground kept.
 Originals go to CAST_RAW (default
 C:\\Users\\devya\\cast-raw\\full), outside the repo.
 
@@ -13,6 +14,7 @@ import json
 import os
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import requests
 
@@ -20,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 RAW = Path(os.environ.get("CAST_RAW", r"C:\Users\devya\cast-raw\full"))
 API = "https://collectionapi.metmuseum.org/public/collection/v1/objects/"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
+WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
 
 
 def get(url, params=None):
@@ -43,13 +46,14 @@ def met(asset):
 
 
 def commons(asset):
-    params = {"action": "query", "format": "json", "titles": asset["commons"], "prop": "imageinfo",
+    api, title = (COMMONS, asset["commons"]) if "commons" in asset else (WIKIPEDIA, asset["wikipedia"])
+    params = {"action": "query", "format": "json", "titles": title, "prop": "imageinfo",
               "iiprop": "url|extmetadata", "iiurlwidth": 1920}  # a standard width: others draw 429s
-    page = next(iter(json.loads(get(COMMONS, params))["query"]["pages"].values()))
+    page = next(iter(json.loads(get(api, params))["query"]["pages"].values()))
     info = page["imageinfo"][0]
     licence = info["extmetadata"].get("LicenseShortName", {}).get("value")
-    if licence not in ("CC0", "Public domain"):
-        raise SystemExit(f"{asset['id']}: {asset['commons']} is {licence}, not CC0 or public domain")
+    if licence not in ("CC0", "Public domain", asset.get("licence", "CC0")):
+        raise SystemExit(f"{asset['id']}: {title} is {licence}, not CC0 or public domain")
     return info.get("thumburl") or info["url"]
 
 
@@ -72,8 +76,9 @@ def main():
         if "drawn" in asset:
             path = draw(asset)
         else:
-            image = commons(asset) if "commons" in asset else met(asset)
-            path = RAW / f"{asset.get('met', asset['id'])}.jpg"  # as cut.py's original()
+            image = met(asset) if "met" in asset else commons(asset)
+            suffix = ".png" if urlsplit(image).path.endswith(".png") else ".jpg"
+            path = RAW / f"{asset.get('met', asset['id'])}{suffix}"  # as cut.py's original()
             if not path.exists():
                 path.write_bytes(get(image))
         print(f"{asset['id']}: {path.stat().st_size // 1024} KB")

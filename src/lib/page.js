@@ -14,9 +14,6 @@ import { dropOver } from './painting'
 const BASE = import.meta.env.BASE_URL
 export const address = (id) => (id ? `${BASE}${id}/` : BASE)
 
-// A title without its picture.
-export const plain = (title) => title.replace(/\s*\[[^\]]+\]/g, '')
-
 function here() {
   const id = location.hash.slice(1) || location.pathname.slice(BASE.length).replace(/\/$/, '')
   return sections.find((section) => section.id === id)
@@ -46,7 +43,7 @@ export function usePage() {
   }, [])
 
   useEffect(() => {
-    document.title = page ? `${plain(page.title)} · Dev Vyas` : 'Dev Vyas'
+    document.title = page ? `${page.title} · Dev Vyas` : 'Dev Vyas'
     if (!document.documentElement.classList.contains('reveal')) return undefined
     const reveal = new IntersectionObserver((entries) => {
       const drop = Math.max(0, dropOver() - performance.now())

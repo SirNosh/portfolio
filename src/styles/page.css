@@ -221,7 +221,7 @@ main:focus {
   letter-spacing: -0.03em;
 }
 
-/* A featured row: name and dates, the rebus line and one line of what it is. */
+/* A featured row: name and dates, its line and one line of what it is. */
 .row {
   display: grid;
   grid-column: 1 / -1;
@@ -288,26 +288,6 @@ main:focus {
   margin: 0;
 }
 
-/* A picture in a line: the object is 1.15em tall and sits on the baseline; the rest of the image is
-   transparent margin for its glow (cut.py pads a tenth of the object's height each side). */
-.picture {
-  white-space: nowrap;
-}
-
-.picture img {
-  width: auto;
-  height: 1.38em;
-  margin: -0.115em;
-  vertical-align: baseline;
-  /* A thin red rim, so a dark object doesn't sink into the ground (bright ones halate already). */
-  filter: drop-shadow(0 0 0.04em rgb(255 75 43 / 0.5));
-  transition: translate 300ms var(--ease);
-}
-
-.picture:hover img {
-  translate: 0 -2px;
-}
-
 /* Rising into view: index.html adds .reveal when motion is welcome, page.js adds data-shown. */
 .reveal [data-reveal] {
   opacity: 0;
@@ -323,17 +303,6 @@ main:focus {
   opacity: 1;
   transform: none;
   filter: none;
-}
-
-.reveal [data-reveal] .picture img {
-  scale: 0.92;
-  transition:
-    scale 600ms var(--ease) calc(var(--delay, 0ms) + 180ms),
-    translate 300ms var(--ease);
-}
-
-.reveal [data-shown] .picture img {
-  scale: 1;
 }
 
 /* The index dialog. */
@@ -361,8 +330,7 @@ main:focus {
   letter-spacing: 0.06em;
 }
 
-.index ol,
-.index ul {
+.index ol {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -377,18 +345,6 @@ main:focus {
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-}
-
-.index h2 {
-  margin: 2.5rem 0 0.6rem;
-  font: inherit;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.legend li {
-  font: 500 22px/1.5 var(--sans);
 }
 
 /* Phones: one column, and an index entry takes two lines: name and links, then what it is. */

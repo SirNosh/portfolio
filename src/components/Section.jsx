@@ -1,7 +1,6 @@
 import { sections } from '../app/script'
-import { address, plain } from '../lib/page'
+import { address } from '../lib/page'
 import Links from './Links'
-import Rebus from './Rebus'
 
 function Row({ row }) {
   return (
@@ -11,7 +10,7 @@ function Row({ row }) {
         <p>{row.when}<br />{row.status}</p>
       </div>
       <div className="row-body">
-        <p className="line" data-reveal><Rebus text={row.line} /></p>
+        <p className="line" data-reveal>{row.line}</p>
         <p className="what" data-reveal>{row.what}</p>
         {row.links && <Links links={row.links} data-reveal />}
       </div>
@@ -44,8 +43,8 @@ export default function Section({ section }) {
   return (
     <>
       <header className="opening">
-        <h1 className="title" data-reveal><Rebus text={title} /></h1>
-        {headline && <p className="headline" data-reveal><Rebus text={headline} /></p>}
+        <h1 className="title" data-reveal>{title}</h1>
+        {headline && <p className="headline" data-reveal>{headline}</p>}
         {links && <Links links={links} data-reveal />}
       </header>
       {rows && (
@@ -56,7 +55,7 @@ export default function Section({ section }) {
       )}
       <nav className="next" aria-label="Next page" data-reveal>
         <p className="note">{next ? 'Next' : 'Back to the start'}</p>
-        <a className="door" href={address(next?.id)}><span className="title">{next ? plain(next.title) : 'Dev Vyas'}</span></a>
+        <a className="door" href={address(next?.id)}><span className="title">{next ? next.title : 'Dev Vyas'}</span></a>
       </nav>
     </>
   )

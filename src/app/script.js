@@ -1,69 +1,22 @@
 import { links } from './links'
 import { contact } from './siteData'
 
-// The site's words: the home page, then the sections, each a page of its own. In a line,
-//   [word]  sets a picture between the words. `pictures` says which chip stands for which word: one
-//           picture always means one word, and the index shows them as a legend. The words stay, so
-//           the pictures are decorative.
+// The site's words: the home page, then the sections, each a page of its own.
 // A section's `id` is its address (/portfolio/evals/) and its painting (src/lib/scenes.js). They run newest
 // first.
-// A section holds any of: featured `rows` (a rebus line and one line of what the project is) and one-line
-// `index` entries (a name, what it is, links).
-
-// The chips (public/assets/cast/): cut-outs from Wikimedia Commons, CC0 or public domain; Justice from
-// The Met; the Transformer drawn for this site; the Blue Jay, Hopkins' mascot, from its athletics logo.
-// They're developed by scripts/cast/. Each one's width at the 384 px height cut.py writes, so a line keeps
-// its shape while they load.
-export const CHIP_WIDTHS = {
-  gpu: 520,
-  transformer: 280,
-  rope: 388,
-  justice: 212,
-  spanners: 500,
-  paperback: 810,
-  mortarboard: 322,
-  'blue-jay': 379,
-  moka: 256,
-  'piggy-bank': 384,
-  knight: 173,
-  cookie: 386,
-  blocks: 452,
-  wheel: 324,
-  iphone: 225,
-  typewriter: 442,
-  airmail: 534,
-}
-
-export const pictures = {
-  gpu: { chip: 'gpu', word: 'compute' },
-  transformer: { chip: 'transformer', word: 'agents' },
-  rope: { chip: 'rope', word: 'harness' },
-  justice: { chip: 'justice', word: 'evals' },
-  experts: { chip: 'spanners', word: 'experts' },
-  pages: { chip: 'paperback', word: 'pages, papers' },
-  mortarboard: { chip: 'mortarboard', word: 'master’s' },
-  jay: { chip: 'blue-jay', word: 'Johns Hopkins' },
-  moka: { chip: 'moka', word: 'brewing' },
-  piggy: { chip: 'piggy-bank', word: 'cache' },
-  knight: { chip: 'knight', word: 'games' },
-  cookie: { chip: 'cookie', word: 'reward' },
-  blocks: { chip: 'blocks', word: 'childhood' },
-  wheel: { chip: 'wheel', word: 'tire' },
-  iphone: { chip: 'iphone', word: 'camera' },
-  typewriter: { chip: 'typewriter', word: 'writing' },
-  airmail: { chip: 'airmail', word: 'hello' },
-}
+// A section holds any of: featured `rows` (a line and one line of what the project is) and one-line
+// `index` entries (a name, what it is, links). A line never breaks at \u00a0.
 
 export const home = {
-  headline: 'Agents [transformer] that act. Evals [justice] that check them.',
+  headline: 'Agents that act. Evals\u00a0that check them.',
   note: 'Johns Hopkins',
   links: [['GitHub', contact.github], ['LinkedIn', contact.linkedin], ['Email', contact.mailto]],
   about: {
     title: 'Who I am',
     lines: [
-      'A master’s [mortarboard] at Johns Hopkins [jay].',
-      'Two papers out. Four more brewing [moka].',
-      'Tokens [piggy] cached: as many as possible.',
+      'A master’s at Johns Hopkins.',
+      'Two papers out. Four more brewing.',
+      'Tokens cached: as\u00a0many as possible.',
     ],
   },
 }
@@ -71,7 +24,7 @@ export const home = {
 export const sections = [
   {
     id: 'evals',
-    title: 'Evals [justice]',
+    title: 'Evals',
     headline: 'How do you know it works?',
     rows: [
       {
@@ -85,7 +38,7 @@ export const sections = [
         name: 'FairyBench',
         when: 'Oct 2026 →',
         status: 'in progress, target IJCAI 2027',
-        line: 'Games [knight] no model has seen, rated in Elo.',
+        line: 'Games no model has\u00a0seen, rated in Elo.',
         what: 'A hybrid benchmark and RL environment of generated chess variants, from standard chess to random games from a grammar, with an Elo ladder for the model to climb.',
       },
     ],
@@ -93,7 +46,7 @@ export const sections = [
   {
     id: 'agents',
     title: 'Agents',
-    headline: 'The harness [rope] around a model.',
+    headline: 'The harness around a model.',
     rows: [
       {
         name: 'NOSH',
@@ -151,13 +104,13 @@ export const sections = [
   {
     id: 'rl',
     title: 'Reinforcement learning',
-    headline: 'Behaviour shaped by reward [cookie].',
+    headline: 'Behaviour shaped by reward.',
     rows: [
       {
         name: 'RL Is All We Need',
         when: 'Jul 2026 →',
         status: 'in progress',
-        line: 'No corpus. A childhood [blocks] of dialogue and reward.',
+        line: 'No corpus. A childhood of dialogue and reward.',
         what: 'Raising a language model from random weights with caregiver dialogue and RL, instead of a corpus.',
         links: [['Code', links.rlAll]],
       },
@@ -191,7 +144,7 @@ export const sections = [
   {
     id: 'architectures',
     title: 'Architectures',
-    headline: 'How a model computes [gpu].',
+    headline: 'How a model computes.',
     rows: [
       {
         name: 'MoB',
@@ -205,7 +158,7 @@ export const sections = [
         name: 'MoRE',
         when: 'Aug–Nov 2025',
         status: 'exploration',
-        line: 'Experts [experts] that loop, per token.',
+        line: 'Experts that loop, per token.',
         what: 'A mixture of experts whose experts are looped, weight-tied blocks, so depth can vary per token.',
         links: [['Code', links.more], ['Demo', links.moreDemo]],
       },
@@ -213,7 +166,7 @@ export const sections = [
         name: 'MoE survey',
         when: '2025',
         status: 'published, AIM 2026',
-        line: 'Fifty pages [pages] on mixture of experts.',
+        line: 'Fifty pages on mixture of experts.',
         what: 'A survey of mixture-of-experts architectures, from early ensembles to sparse LLMs.',
       },
     ],
@@ -254,7 +207,7 @@ export const sections = [
         name: 'Safe Guard Products',
         when: 'May–Aug 2026',
         status: 'AI Engineer, Atlanta',
-        line: 'A VLM for tire [wheel] damage: 89.2% to 96.7%.',
+        line: 'A VLM for tire damage: 89.2% to 96.7%.',
         what: 'A tire-damage VLM pipeline, agentic tools for claims staff, and an internal tool that combs logged agent runs and workflows for routines the whole team can use.',
         links: [['Claims Copilot', links.claimsCopilot]],
       },
@@ -286,7 +239,7 @@ export const sections = [
         name: 'Clicky',
         when: 'Dec 2026',
         status: 'built',
-        line: 'A camera [iphone] where the look is a recipe.',
+        line: 'A camera where the look is a recipe.',
         what: 'An open-source iPhone RAW camera app where you can hijack Apple’s post-processing and swap it with yours.',
         links: [['Code', links.clicky]],
       },
@@ -331,7 +284,7 @@ export const sections = [
   },
   {
     id: 'writing',
-    title: 'Writing [typewriter]',
+    title: 'Writing',
     // Posts live on Substack now (sirnosh.substack.com).
     rows: [
       {
@@ -347,7 +300,7 @@ export const sections = [
   {
     id: 'contact',
     title: 'Contact',
-    headline: 'Say hello [airmail].',
+    headline: 'Say hello.',
     links: [['Email', contact.mailto], ['GitHub', contact.github], ['LinkedIn', contact.linkedin]],
   },
 ]

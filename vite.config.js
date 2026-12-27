@@ -8,7 +8,7 @@ const pages = {
   enforce: 'post',
   generateBundle(_, bundle) {
     for (const { id, title } of sections) {
-      const source = bundle['index.html'].source.replace('<title>', `<title>${title.replace(/\s*\[.*\]/, '')} · `)
+      const source = bundle['index.html'].source.replace('<title>', `<title>${title} · `)
       this.emitFile({ type: 'asset', fileName: `${id}/index.html`, source })
     }
   },

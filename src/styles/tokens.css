@@ -15,7 +15,7 @@
      for what's secondary, so it takes the painting's colour, and the ball's yellow for the full stop. */
   --ground: #101216;
   --text: #ece6da;
-  --dim: rgb(236 230 218 / 0.86);
+  --dim: rgb(236 230 218 / 0.92);
   --token: #d7e14b;
   color-scheme: dark;
 }

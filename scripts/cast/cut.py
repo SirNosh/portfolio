@@ -12,8 +12,7 @@ develop, in linear light:
   diffusion a wide blur of the whole picture mixed in, like a mist filter
   halation  the highlights, blurred at 1% and 3% of the long side, tinted red-orange and added back
             (an asset's `halation` sets its strength: a drawing is all highlight, so it takes less)
-Also bakes film.png (the hero's grain) and a contact sheet: each
-original next to its result on bone paper and on the page's dark ground.
+Also makes a contact sheet: each original next to its result on bone paper and on the page's dark ground.
 
 Run from the repo root:  python -I scripts/cast/cut.py [ID ...]      (needs rembg, Pillow, numpy, scipy)
 """
@@ -179,16 +178,6 @@ def cut(asset, matting):
     return image, result
 
 
-def film():
-    """The hero's grain: fine and coarse clumps together, tiling seamlessly (the blurs wrap)."""
-    rng = np.random.default_rng(11)
-    fine = gaussian_filter(rng.normal(0, 1, (256, 256)), 0.7, mode="wrap")
-    coarse = gaussian_filter(np.kron(rng.normal(0, 1, (128, 128)), np.ones((2, 2))), 1.1, mode="wrap")
-    noise = 0.6 * fine / fine.std() + 0.4 * coarse / coarse.std()
-    noise /= noise.std()
-    Image.fromarray(np.clip(128 + noise * 36, 0, 255).astype(np.uint8), "L").save(OUT / "film.png", optimize=True)
-
-
 def sheet(pairs):
     cell = 360
     grounds = [(0xec, 0xe6, 0xda), (0x10, 0x12, 0x16)]
@@ -220,7 +209,6 @@ def main():
         return loaded[0]
 
     pairs = [cut(asset, matting) for asset in assets]
-    film()
     sheet(pairs)
 
 

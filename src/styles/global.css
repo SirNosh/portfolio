@@ -24,7 +24,7 @@ body {
 
 ::selection {
   background: var(--token);
-  color: #fff;
+  color: var(--ground);
 }
 
 a {

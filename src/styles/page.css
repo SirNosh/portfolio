@@ -1,7 +1,6 @@
-/* The page: a dark ground on a twelve-column grid. It opens on the hero's night court with the name
-   over it; a chapter opens on its title and headline, and a line of what each project is
-   follows in mono. Motion is quiet: lines rise in once (src/lib/page.js). The grain is still. Reduced
-   motion keeps all of it still. */
+/* Every page is words over a painting (src/lib/painting.js), on a twelve-column grid. Home opens on the
+   name; a section on its title and headline, and a line of what each project is follows in mono. Motion is
+   quiet: lines rise in once (src/lib/page.js). Reduced motion keeps all of it still. */
 :root {
   --gutter: clamp(16px, 4vw, 56px);
   --bar: calc(48px + var(--sat));
@@ -25,18 +24,36 @@ a:hover {
   color: var(--token);
 }
 
-/* The top bar: the wordmark and the index, on a strip of the ground. */
-.topbar {
-  position: fixed;
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+}
+
+/* The painting: a frame one screen tall, whose canvas runs on down the length of the page. */
+.painting {
+  position: absolute;
   inset: 0 0 auto;
-  z-index: 20;
+  z-index: -1;
+  height: 100svh;
+}
+
+.painting canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* The top bar: the wordmark and the index, over the sky. */
+.topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: var(--bar);
   padding: var(--sat) calc(var(--gutter) + var(--sar)) 0 calc(var(--gutter) + var(--sal));
-  background: var(--ground);
-  border-bottom: 1px solid var(--rule);
   font: 500 13px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -60,68 +77,47 @@ a:hover {
   cursor: pointer;
 }
 
-.section {
-  scroll-margin-top: var(--bar);
+main:focus {
+  outline: none;
 }
 
-/* The hero's band: its court, a shade that sinks its foot into the ground, and grain over both. */
-.band {
-  position: relative;
-  isolation: isolate;
+/* Every block of a page: twelve columns, as wide as the text gets. */
+.hero,
+.about,
+.doors,
+.opening,
+.body,
+.next {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
+  padding: 0 calc(var(--gutter) + var(--sar)) 0 calc(var(--gutter) + var(--sal));
+}
+
+.hero > *,
+.about > *,
+.doors > *,
+.opening > *,
+.next > * {
+  grid-column: 1 / -1;
+}
+
+/* Home fills the first screen, its words at the foot of the painting. A section's words start where its
+   court comes forward, under the baseline. */
+.hero {
   align-content: end;
   min-height: 100svh;
-  overflow: hidden;
-  padding: calc(var(--bar) + 10vh) calc(var(--gutter) + var(--sar)) 9vh calc(var(--gutter) + var(--sal));
+  padding-bottom: 9vh;
 }
 
-/* The hero's night court (src/lib/court.js): a few thousand pixels shown large with hard edges, and a
-   soft copy of them over the top that glows. */
-.court {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
+.opening {
+  padding-top: 54svh;
 }
 
-.court-glow {
-  image-rendering: auto;
-  filter: blur(14px);
-  mix-blend-mode: screen;
-  opacity: 0.55;
-}
-
-.band::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--film) 0 0 / 256px;
-  mix-blend-mode: overlay;
-  /* Light: the court is dark and has its own pixels; less grain keeps its night black. */
-  opacity: 0.2;
-  pointer-events: none;
-}
-
-.band::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  /* A feathered shadow where the text sits (lower left), so it holds over a bright patch of light. */
-  background:
-    radial-gradient(ellipse 80% 70% at 18% 70%, rgb(16 18 22 / 0.62), transparent),
-    linear-gradient(to bottom, rgb(16 18 22 / 0.55), transparent 22%, transparent 45%, var(--ground));
-  pointer-events: none;
-}
-
-.band-text {
-  position: relative;
-  grid-column: 1 / span 9;
+@media (orientation: portrait) {
+  .opening {
+    padding-top: 42svh;
+  }
 }
 
 /* Names and chapter titles: heavy caps (Peace Sans, at its one weight). */
@@ -165,26 +161,50 @@ a:hover {
   margin: 0.8rem 0 0;
 }
 
-/* Below the band: a section's lines, rows and index on the grid. */
-.plain {
-  padding: clamp(3rem, 8vh, 5rem) calc(var(--gutter) + var(--sar)) 0 calc(var(--gutter) + var(--sal));
+.about {
+  padding-top: clamp(3rem, 8vh, 5rem);
 }
 
-.plain,
-.body {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 24px;
-  max-width: 1440px;
-  margin: 0 auto;
-}
-
-.plain > * {
-  grid-column: 1 / -1;
+.about .title {
+  margin-bottom: 0.7em;
 }
 
 .body {
-  padding: clamp(1.5rem, 4vh, 2.5rem) calc(var(--gutter) + var(--sar)) clamp(2rem, 5vh, 3.5rem) calc(var(--gutter) + var(--sal));
+  padding-top: clamp(1.2rem, 3vh, 2rem);
+}
+
+/* The doors: one title per section. */
+.doors {
+  padding-top: clamp(3rem, 9vh, 5.5rem);
+  padding-bottom: clamp(4rem, 14vh, 8rem);
+}
+
+.doors ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.door {
+  display: inline-block;
+  padding: 0.3rem 0;
+  text-decoration: none;
+}
+
+.door .title {
+  display: block;
+  margin: 0;
+  transition: translate 300ms var(--ease);
+}
+
+.door:hover .title {
+  translate: 0.5rem 0;
+}
+
+.next {
+  justify-items: start;
+  padding-top: clamp(3rem, 9vh, 5rem);
+  padding-bottom: clamp(3rem, 9vh, 5rem);
 }
 
 .line {
@@ -195,7 +215,6 @@ a:hover {
 }
 
 .line.big {
-  grid-column: 1 / span 9;
   margin-bottom: 0.35em;
   font-size: clamp(1.6rem, 3.2vw, 2.9rem);
   line-height: 1.08;
@@ -214,7 +233,7 @@ a:hover {
   grid-column: 1 / span 2;
 }
 
-.row-meta h3 {
+.row-meta h2 {
   margin: 0;
   font: inherit;
   font-weight: 500;
@@ -289,12 +308,6 @@ a:hover {
   translate: 0 -2px;
 }
 
-/* The copy of the hero the page ends on (page.js jumps from it to the top). A pixel taller than the
-   tallest screen, so the jump point can be reached; below the band it is bare ground, as below the hero. */
-.loop {
-  min-height: calc(100lvh + 1px);
-}
-
 /* Rising into view: index.html adds .reveal when motion is welcome, page.js adds data-shown. */
 .reveal [data-reveal] {
   opacity: 0;
@@ -322,7 +335,6 @@ a:hover {
 .reveal [data-shown] .picture img {
   scale: 1;
 }
-
 
 /* The index dialog. */
 .index {
@@ -381,8 +393,6 @@ a:hover {
 
 /* Phones: one column, and an index entry takes two lines: name and links, then what it is. */
 @media (max-width: 760px) {
-  .band-text,
-  .line.big,
   .row-meta,
   .row-body {
     grid-column: 1 / -1;

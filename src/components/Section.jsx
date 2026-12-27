@@ -1,38 +1,13 @@
-import { Fragment } from 'react'
-import Court from './Court'
-import ExternalLink from './ExternalLink/ExternalLink'
+import { sections } from '../app/script'
+import { address, plain } from '../lib/page'
+import Links from './Links'
 import Rebus from './Rebus'
-
-// Links in mono with a dot between: mail and the site's own pages open in place, the rest in a new tab.
-function Links({ links, as = 'p', ...rest }) {
-  const Tag = as
-  return (
-    <Tag className="links" {...rest}>
-      {links.map(([label, href], index) => (
-        <Fragment key={label}>
-          {index > 0 && ' · '}
-          {/^(mailto:|\/)/.test(href) ? <a href={href}>{label}</a> : <ExternalLink href={href}>{label}</ExternalLink>}
-        </Fragment>
-      ))}
-    </Tag>
-  )
-}
-
-// The hero's night court, drawn live behind its opening lines, under a still layer of grain (film.png).
-function Band({ section, children }) {
-  return (
-    <header className="band" data-hero={section.hero || undefined}>
-      <Court />
-      <div className="band-text">{children}</div>
-    </header>
-  )
-}
 
 function Row({ row }) {
   return (
     <article className="row">
       <div className="row-meta" data-reveal>
-        <h3>{row.name}</h3>
+        <h2>{row.name}</h2>
         <p>{row.when}<br />{row.status}</p>
       </div>
       <div className="row-body">
@@ -61,33 +36,28 @@ function Index({ items }) {
   )
 }
 
+// A section's page: its title, headline and projects under its painting, then the door to the next
+// section; after the last one, back to the start.
 export default function Section({ section }) {
-  const opening = section.hero ? (
-    <>
-      <h1 className="hero-name" data-reveal>Dev Vyas</h1>
-      <p className="headline" data-reveal><Rebus text={section.headline} /></p>
-      <p className="note" data-reveal>{section.note}</p>
-      <Links links={section.links} data-reveal />
-    </>
-  ) : (
-    <>
-      <h2 className="title" data-reveal><Rebus text={section.title} /></h2>
-      {section.headline && <p className="headline" data-reveal><Rebus text={section.headline} /></p>}
-      {section.note && <p className="note" data-reveal>{section.note}</p>}
-      {section.links && <Links links={section.links} data-reveal />}
-    </>
-  )
-  const body = section.lines || section.rows || section.index
+  const { title, headline, links, rows, index } = section
+  const next = sections[sections.indexOf(section) + 1]
   return (
-    <section id={section.id} className="section">
-      {section.band ? <Band section={section}>{opening}</Band> : <header className="plain">{opening}</header>}
-      {body && (
+    <>
+      <header className="opening">
+        <h1 className="title" data-reveal><Rebus text={title} /></h1>
+        {headline && <p className="headline" data-reveal><Rebus text={headline} /></p>}
+        {links && <Links links={links} data-reveal />}
+      </header>
+      {rows && (
         <div className="body">
-          {section.lines?.map((line) => <p key={line} className="line big" data-reveal><Rebus text={line} /></p>)}
-          {section.rows?.map((row) => <Row key={row.name} row={row} />)}
-          {section.index && <Index items={section.index} />}
+          {rows.map((row) => <Row key={row.name} row={row} />)}
+          {index && <Index items={index} />}
         </div>
       )}
-    </section>
+      <nav className="next" aria-label="Next page" data-reveal>
+        <p className="note">{next ? 'Next' : 'Back to the start'}</p>
+        <a className="door" href={address(next?.id)}><span className="title">{next ? plain(next.title) : 'Dev Vyas'}</span></a>
+      </nav>
+    </>
   )
 }

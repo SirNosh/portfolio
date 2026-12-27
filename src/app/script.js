@@ -1,22 +1,19 @@
 import { links } from './links'
 import { contact } from './siteData'
 
-// The page, section by section: what each one says. In a line,
+// The site's words: the home page, then the sections, each a page of its own. In a line,
 //   [word]  sets a picture between the words. `pictures` says which chip stands for which word: one
 //           picture always means one word, and the index shows them as a legend. The words stay, so
 //           the pictures are decorative.
-// The chapters run newest first (evals … architectures): scrolling down goes into the past.
-// A section has a title (the hero has none; it opens on a band, 'court', its night
-// court drawn live by src/lib/court.js), and holds any of: big rebus `lines`, featured `rows` (a rebus
-// line and one line of what the project is) and one-line `index` entries (a name, what it is, links).
+// A section's `id` is its address (/portfolio/evals/) and its painting (src/lib/scenes.js). They run newest
+// first.
+// A section holds any of: featured `rows` (a rebus line and one line of what the project is) and one-line
+// `index` entries (a name, what it is, links).
 
-const BASE = import.meta.env.BASE_URL
-
-// Cut-outs (Wikimedia Commons, CC0 or public domain; Justice from The Met; the Transformer drawn for this
-// site; the Blue Jay, Hopkins' mascot, from its athletics logo), developed by scripts/cast/.
-export const cast = (id) => `${BASE}assets/cast/${id}.webp`
-
-// Each chip's width at the 384 px height cut.py writes, so a line keeps its shape while they load.
+// The chips (public/assets/cast/): cut-outs from Wikimedia Commons, CC0 or public domain; Justice from
+// The Met; the Transformer drawn for this site; the Blue Jay, Hopkins' mascot, from its athletics logo.
+// They're developed by scripts/cast/. Each one's width at the 384 px height cut.py writes, so a line keeps
+// its shape while they load.
 export const CHIP_WIDTHS = {
   gpu: 520,
   transformer: 280,
@@ -57,17 +54,11 @@ export const pictures = {
   airmail: { chip: 'airmail', word: 'hello' },
 }
 
-export const sections = [
-  {
-    id: 'top',
-    hero: true,
-    band: 'court',
-    headline: 'Agents [transformer] that act. Evals [justice] that check them.',
-    note: 'Johns Hopkins',
-    links: [['GitHub', contact.github], ['LinkedIn', contact.linkedin], ['Email', contact.mailto]],
-  },
-  {
-    id: 'about',
+export const home = {
+  headline: 'Agents [transformer] that act. Evals [justice] that check them.',
+  note: 'Johns Hopkins',
+  links: [['GitHub', contact.github], ['LinkedIn', contact.linkedin], ['Email', contact.mailto]],
+  about: {
     title: 'Who I am',
     lines: [
       'A master’s [mortarboard] at Johns Hopkins [jay].',
@@ -75,10 +66,13 @@ export const sections = [
       'Tokens [piggy] cached: as many as possible.',
     ],
   },
+}
+
+export const sections = [
   {
     id: 'evals',
-    title: 'Evals',
-    headline: 'Now: evals [justice]. How do you know it works?',
+    title: 'Evals [justice]',
+    headline: 'How do you know it works?',
     rows: [
       {
         name: 'On-Policy DRE',
@@ -99,7 +93,7 @@ export const sections = [
   {
     id: 'agents',
     title: 'Agents',
-    headline: 'Before that: the harness [rope] around a model.',
+    headline: 'The harness [rope] around a model.',
     rows: [
       {
         name: 'NOSH',
@@ -157,7 +151,7 @@ export const sections = [
   {
     id: 'rl',
     title: 'Reinforcement learning',
-    headline: 'Earlier: behaviour shaped by reward [cookie].',
+    headline: 'Behaviour shaped by reward [cookie].',
     rows: [
       {
         name: 'RL Is All We Need',
@@ -197,7 +191,7 @@ export const sections = [
   {
     id: 'architectures',
     title: 'Architectures',
-    headline: 'First: how a model computes [gpu].',
+    headline: 'How a model computes [gpu].',
     rows: [
       {
         name: 'MoB',
@@ -254,7 +248,7 @@ export const sections = [
   {
     id: 'work',
     title: 'Work',
-    headline: 'Meanwhile, on the job.',
+    headline: 'On the job.',
     rows: [
       {
         name: 'Safe Guard Products',

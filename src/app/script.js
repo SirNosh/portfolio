@@ -8,7 +8,7 @@ import { contact } from './siteData'
 // `index` entries (a name, what it is, links). A line never breaks at \u00a0.
 
 export const home = {
-  headline: 'Agents that act. Evals\u00a0that check them.',
+  headline: 'Agents, Evals and Mech\u00a0Interp',
   note: 'Johns Hopkins',
   links: [['GitHub', contact.github], ['LinkedIn', contact.linkedin], ['Email', contact.mailto]],
   about: {

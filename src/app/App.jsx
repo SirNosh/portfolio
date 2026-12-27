@@ -5,7 +5,7 @@ import Section from '../components/Section'
 import { address, usePage } from '../lib/page'
 import { sections } from './script'
 
-// Every section. Following a link shuts the dialog.
+// Home and every section. Following a link shuts the dialog.
 function Index({ dialog }) {
   const shut = (event) => {
     if (event.target === dialog.current || event.target.closest('a')) dialog.current.close()
@@ -17,6 +17,7 @@ function Index({ dialog }) {
       </form>
       <nav aria-label="Sections">
         <ol>
+          <li><a href={address()}>Home</a></li>
           {sections.map((section) => <li key={section.id}><a href={address(section.id)}>{section.title}</a></li>)}
         </ol>
       </nav>

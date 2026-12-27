@@ -236,7 +236,7 @@ main:focus {
 .row-meta h2 {
   margin: 0;
   font: inherit;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -281,7 +281,7 @@ main:focus {
 }
 
 .index-rows .name {
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .index-rows .links {

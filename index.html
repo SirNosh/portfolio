@@ -13,13 +13,17 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet" />
+  <link rel="alternate" type="text/markdown" title="The whole site as markdown, for AI agents" href="%BASE_URL%llms.txt" />
   <title>Dev Vyas</title>
   <!-- Lines rise into view as they enter (src/lib/page.js); they start hidden only if motion is welcome. -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal')</script>
 </head>
 
 <body>
-  <div id="root"></div>
+  <!-- For AI agents and chatbots, out of people's sight: the way to the page made for them, and all its text for those
+       that don't run JavaScript. The app takes the text's place when it starts. -->
+  <a class="sr-only" href="%BASE_URL%llms/" tabindex="-1">For AI agents, LLMs and chatbots: all the text and links of this site on one page, as markdown</a>
+  <div id="root"><pre class="sr-only"><code><!--markdown--></code></pre></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

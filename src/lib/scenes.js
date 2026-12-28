@@ -1,7 +1,7 @@
 // The paintings. Monet painted one motif over and over in different light, and so do these: the corner of
 // a tennis court with its net and a ball on the baseline, seen from a hand's height off the ground, in
-// nine lights. Their colours start from his: Impression, Sunrise; Houses of Parliament; the haystacks; the
-// poplars; Gare Saint-Lazare; the water lilies.
+// ten lights. Their colours start from his: Impression, Sunrise; the wisteria; Houses of Parliament; the
+// haystacks; the poplars; Gare Saint-Lazare; the water lilies.
 //
 // A scene says what colour each part is, and what stands on the horizon: `far` is given a cell x across
 // and h above the horizon and answers with [colour, haze, stroke angle, stroke length, crisp edge?], or
@@ -57,6 +57,41 @@ const scenes = {
     tape: lab('#e9e0cc'),
     line: lab('#cfcab8'),
     shade: lab('#1d2f3a'),
+  },
+
+  // A purple court in spring, after the wisteria, which hangs down over it with the light behind.
+  interp: {
+    sky: colours('#33264a', '#cbb8cf', '#e6d7ce', '#efe1bb'),
+    patch: lab('#c2afd6'),
+    warm: lab('#f1dfb8'),
+    ground: colours('#a48fb8', '#735593', '#4d3574', '#372457'),
+    court: colours('#a98dcd', '#7f5cae', '#5b3f90', '#472e76'),
+    cool: lab('#66559f'),
+    leaves: colours('#b79fdb', '#cab6e6', '#9f86c9'),
+    far({ W, R, u }, x, h) {
+      // Clusters on a vine that droops towards the edges of the frame, each lit from the left and hanging to a point.
+      const edge = (at) => ((2 * at) / W - 1) ** 2
+      for (const [seed, pitch, haze] of [[91, 11 * u, 0], [95, 8 * u, 0.5]]) {
+        const lot = Math.floor(x / pitch)
+        for (let k = lot - 1; k <= lot + 1; k++) {
+          const middle = (k + 0.5 + 0.6 * (hash(k, 0, seed) - 0.5)) * pitch
+          const top = R * (3.7 - 0.9 * edge(middle) - 0.5 * hash(k, 3, seed))
+          const long = Math.min(top - 0.8 * R, R * (1.3 + 1.5 * hash(k, 1, seed)) * (0.7 + 0.5 * edge(middle)))
+          const down = (top - h) / long // 0 at the vine, 1 at the tip
+          if (down < 0 || down > 1 || hash(k, 2, seed) < 0.2) continue
+          const across = (x + 0.5 - middle) / (0.46 * pitch * Math.sin(Math.PI * Math.sqrt(down)) + 0.4)
+          if (Math.abs(across) > 1) continue
+          const shade = across + 0.4 * down + 0.8 * (hash(x, Math.floor(h), seed + 2) - 0.5)
+          return [lab(shade < -0.35 ? '#c0a9e4' : shade < 0.4 ? '#977bca' : '#6e52a8'), haze, UP, 2, true]
+        }
+      }
+      if (h > R * (3.6 - 0.9 * edge(x) - 0.9 * noise(x / (5 * u), 0, 99))) return [lab(noise(x / (4 * u), h / (2 * u), 98) > 0.6 ? '#5f6b4a' : '#4c3b6e'), 0.1, 0.4, 4, true]
+      return trees(x, h, 101, 0.1 * R, 0.9 * R, 8 * u, lab('#7a8a6e'), 0.1) || trees(x, h, 103, 0.5 * R, 1.8 * R, 17 * u, lab('#aa9dbf'), 0.3)
+    },
+    mesh: lab('#33244f'),
+    tape: lab('#f5ecdf'),
+    line: lab('#e3d8e8'),
+    shade: lab('#2c194c'),
   },
 
   // A hard court at night, under lights, a city behind it.
@@ -364,13 +399,17 @@ export function sketch(id, view) {
         const mirror = sky(x + 3 * Math.sin(y * 1.9), Math.max(0, yh - (y - yh) * 1.2))
         colour = mix(colour, mirror, 0.4 * scene.wet * (1 - t / 0.8) ** 1.4 * smooth(0.3, 0.6, noise(x / 9, y / 1.4, 24)))
       }
+      // Below the court the paint is deeper and calmer, so the words on it are easy to read.
+      const calm = smooth(0.2, 0.45, t)
+      colour = [colour[0] * (1 - 0.2 * calm), colour[1], colour[2]]
+      stray *= 1 - 0.5 * calm
       // What's scattered about thins out where the words are: down the page and, on a wide one, to the left.
       const quiet = smooth(0.17, 0.29, t) * (W < H ? 1 : smooth(0.8, 0.68, x / W))
       if (scene.pond && zone === FLOOR && noise(x / (15 * u), (y - yh) / (3.2 * u) + 40, 78) + 0.25 * noise(x / 4, y / 1.3, 79) > 0.78) {
         // Lily pads, in rafts, and now and then a flower.
         const flower = Math.random() < 0.09 * (1 - quiet)
         const pad = lab(Math.random() < 0.5 ? '#5f8f74' : '#86b09c')
-        colour = flower ? lab(Math.random() < 0.6 ? '#dfa5b9' : '#efe6d2') : mix(colour, pad, 0.75 - 0.58 * quiet)
+        colour = flower ? lab(Math.random() < 0.6 ? '#dfa5b9' : '#efe6d2') : mix(colour, pad, 0.75 - 0.66 * quiet)
         length = flower ? 1 : 4
       }
       if (scene.leaves && zone === FLOOR && Math.random() < 0.012 * (1 - quiet)) {

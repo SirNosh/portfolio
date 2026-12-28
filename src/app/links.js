@@ -1,7 +1,6 @@
 export const links = {
   nosh: 'https://github.com/SirNosh/NOSH',
   noshSite: 'https://sirnosh.github.io/NOSH/',
-  dissect: 'https://github.com/SirNosh/Dissect',
   gitFixer: 'https://github.com/SirNosh/git-fixer',
   bmad: 'https://github.com/SirNosh/bmad-ml',
   parallax: 'https://github.com/SirNosh/Parallax',
@@ -29,6 +28,6 @@ export const links = {
   susVizSite: 'https://sirnosh.github.io/sus-viz/',
   starship: 'https://github.com/SirNosh/StarshipSurvivors',
   starshipPlay: 'https://sirnosh.itch.io/starship-survivors',
-  billSplitter: 'https://github.com/SirNosh/BillSplitter',
+  splitthebill: 'https://split-thebill.vercel.app',
   shotgunJerboa: 'https://jettbutler.itch.io/shotgun-jerboa',
 }

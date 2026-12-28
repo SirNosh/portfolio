@@ -23,6 +23,39 @@ export const home = {
 
 export const sections = [
   {
+    id: 'interp',
+    title: 'Mechanistic interpretability',
+    headline: 'Which part of the model did it?',
+    rows: [
+      {
+        name: 'Finding Circuits',
+        when: 'Dec 2026 →',
+        status: 'in progress',
+        line: 'Suggest a wrong answer. Which heads agree?',
+        what: 'A way to find the circuit through which a change in the prompt reaches the answer, in as few experiments as possible, tried on sycophancy in Gemma-2-2B-it.',
+      },
+    ],
+    // Its findings, a figure each.
+    index: [
+      {
+        name: '44%',
+        what: 'of the time, Gemma drops its right answer for the wrong one suggested',
+      },
+      {
+        name: '52 of 234',
+        what: 'heads and MLPs shift the answer: 35 towards the suggestion, 17 against it',
+      },
+      {
+        name: '97%',
+        what: 'of the shift is undone by restoring the 15 strongest; a random 15 undo 16%',
+      },
+      {
+        name: '43 of 52',
+        what: 'are found again by restoring random groups, in 42% of the runs',
+      },
+    ],
+  },
+  {
     id: 'evals',
     title: 'Evals',
     headline: 'How do you know it works?',
@@ -53,8 +86,16 @@ export const sections = [
         when: 'Jul 2026 →',
         status: 'built, actively developed',
         line: 'Models decide. Code judges.',
-        what: 'A harness for autonomous ML research: agents run the experiments, code decides what counts.',
+        what: 'A harness for autonomous ML research: agents run the experiments, code decides what counts. It can work towards one research problem for 40 hours without drift.',
         links: [['Code', links.nosh], ['Site', links.noshSite]],
+      },
+      {
+        name: 'Dissect',
+        when: 'Sep 2026',
+        status: 'built',
+        line: 'The agent wrote it. Do you understand it?',
+        what: 'An ADE-based comprehension layer for a codebase and the changes agents make to it, with a dynamic knowledge-tracking system.',
+        links: [['Site', links.dissectSite]],
       },
       {
         name: 'Causal Harnessing',
@@ -65,20 +106,23 @@ export const sections = [
         links: [['Code', links.causalOrch]],
       },
       {
-        name: 'Dissect',
-        when: 'Sep 2026',
+        name: 'Resource Ledger',
+        when: 'Oct 2026',
         status: 'built',
-        line: 'The agent wrote it. Do you understand it?',
-        what: 'An ADE-based comprehension layer for a codebase and the changes agents make to it, with a dynamic knowledge-tracking system.',
-        links: [['Code', links.dissect], ['Site', links.dissectSite]],
+        line: 'Many agents,\u00a0one\u00a0GPU. Take\u00a0a\u00a0ticket.',
+        what: 'A CLI tool where coding agents reserve GPU, RAM and CPU before heavy work and wait their turn, so concurrent runs never collide.',
+        links: [['Code', links.resourceLedger]],
+      },
+      {
+        name: 'Parallax',
+        when: 'Mar–May 2026',
+        status: 'built',
+        line: 'The cloud plans. A\u00a0local model clicks.',
+        what: 'An edge-cloud desktop agent: a cloud model plans and checks for drift, while a local 4B vision model finds where to click.',
+        links: [['Code', links.parallax]],
       },
     ],
     index: [
-      {
-        name: 'Resource Ledger',
-        what: 'a CLI tool for agents that reserves GPU, RAM and CPU, so concurrent runs never collide',
-        links: [['code', links.resourceLedger]],
-      },
       {
         name: 'ml-harness',
         what: 'the Pi package that grew into NOSH',
@@ -88,11 +132,6 @@ export const sections = [
         name: 'bmad-ml',
         what: 'a multi-agent dev environment on npm',
         links: [['code', links.bmad]],
-      },
-      {
-        name: 'Parallax',
-        what: 'an edge-cloud desktop agent with a local VLM on the screen',
-        links: [['code', links.parallax]],
       },
       {
         name: 'Claims Copilot',
@@ -243,6 +282,22 @@ export const sections = [
         what: 'An open-source iPhone RAW camera app where you can hijack Apple’s post-processing and swap it with yours.',
         links: [['Code', links.clicky]],
       },
+      {
+        name: 'Starship Survivors',
+        when: 'Dec 2025',
+        status: 'built, with a team',
+        line: 'How long can one ship last?',
+        what: 'A top-down survival game for the browser, made in Godot 4: waves of enemies, an arsenal that upgrades as you go, and a backend for global high scores.',
+        links: [['Play', links.starshipPlay], ['Code', links.starship]],
+      },
+      {
+        name: 'splitthebill',
+        when: 'Mar 2025',
+        status: 'built',
+        line: 'Who pays for the oat milk?',
+        what: 'A web app that splits a grocery bill by who used what, tax included.',
+        links: [['Site', links.splitthebill]],
+      },
     ],
     index: [
       {
@@ -251,19 +306,9 @@ export const sections = [
         links: [['site', links.susVizSite], ['code', links.susViz]],
       },
       {
-        name: 'Starship Survivors',
-        what: 'a top-down survival game in Godot 4',
-        links: [['play', links.starshipPlay], ['code', links.starship]],
-      },
-      {
         name: 'Git-Fixer',
         what: 'a CLI that generates synthetic, backdated Git histories',
         links: [['code', links.gitFixer]],
-      },
-      {
-        name: 'BillSplitter',
-        what: 'a web app for splitting shared expenses',
-        links: [['code', links.billSplitter]],
       },
       {
         name: 'Valorant Esports Manager Bot',

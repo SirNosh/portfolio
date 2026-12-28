@@ -53,9 +53,9 @@ export default function Section({ section }) {
           {index && <Index items={index} />}
         </div>
       )}
-      <nav className="next" aria-label="Next page" data-reveal>
-        <p className="note">{next ? 'Next' : 'Back to the start'}</p>
-        <a className="door" href={address(next?.id)}><span className="title">{next ? next.title : 'Dev Vyas'}</span></a>
+      <nav className="next" aria-label="Next page">
+        <p className="note" data-reveal>{next ? 'Next' : 'Back to the start'}</p>
+        <a className="door" href={address(next?.id)} data-reveal><span className="title">{next ? next.title : 'Dev Vyas'}</span></a>
       </nav>
     </>
   )

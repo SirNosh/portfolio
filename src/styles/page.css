@@ -20,10 +20,6 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-.stop {
-  color: var(--token);
-}
-
 .page {
   position: relative;
   isolation: isolate;
@@ -305,8 +301,17 @@ main:focus {
   filter: none;
 }
 
-/* The index dialog. */
+/* The last page's words, fading over the new page (src/lib/page.js). */
+.gone {
+  position: fixed;
+  inset: auto 0;
+}
+
+/* The index dialog. It fades out over the page it opened. */
 .index {
+  position: fixed;
+  inset-block: 0;
+  z-index: 1;
   width: min(440px, 100vw);
   max-width: none;
   height: 100dvh;
@@ -322,6 +327,16 @@ main:focus {
 
 .index::backdrop {
   background: rgb(0 0 0 / 0.5);
+}
+
+.reveal .index,
+.reveal .index::backdrop {
+  transition: opacity 250ms ease-in, display 250ms allow-discrete, overlay 250ms allow-discrete;
+}
+
+.index:not([open]),
+.index:not([open])::backdrop {
+  opacity: 0;
 }
 
 .index form {

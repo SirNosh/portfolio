@@ -5,6 +5,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-y: scroll; /* so a page too short to scroll is as wide as the rest */
 }
 
 html,

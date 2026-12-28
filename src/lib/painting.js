@@ -8,7 +8,7 @@
 // The canvas runs the length of the page and scrolls with it; the scene is composed for the first screen,
 // and below it the ground goes on under the text.
 
-import { ballAt, drawBall, drop, hop, landings, moving, rest, settled } from './ball'
+import { ballAt, drawBall, drop, fall, hop, landings, moving, rest, settled } from './ball'
 import { hash, rgb } from './brush'
 import { NET, layout, sketch } from './scenes'
 
@@ -30,6 +30,7 @@ let view // where things are (layout)
 let picture // what to paint (sketch)
 let shown // the scene's id
 let glimpsed = false // whether only the part on screen has been painted over (show)
+let held = null // while the page changes: what was on screen, the row it goes to, how high that puts the ball (carry)
 let parts // which part of the picture each cell is in
 let paint // the wet paint, RGBA
 let covered // which coat each cell last got
@@ -107,6 +108,20 @@ const recoat = () => { coat = (coat % 250) + 1 }
 
 const place = () => ({ x: view.xb, y: view.yb, R: view.R })
 
+// Change the page, for the reader to land y down the new one, and take what's on screen there. The ball falls
+// to its place from where it was, or from just above the frame; if its place is off screen, it stays in the
+// picture and is painted over.
+export function carry(y, change) {
+  const [from, to] = [scrollY, y].map((px) => Math.round(px / cell))
+  if (from !== to) {
+    const frame = to < view.yb ? paint : out.data
+    const up = Math.min(12, Math.max(0, from - to) / view.R)
+    held = { rows: frame.slice(4 * W * from, 4 * W * (from + H)), to, up }
+  }
+  change()
+  held = null
+}
+
 // Hang a scene. It spreads from the pointer (from the ball's first bounce when the page has just opened). A
 // glimpse, for pointing at a section on the home page, paints over only what's on screen: the court itself
 // still changes when the reader gets there.
@@ -117,6 +132,10 @@ export function show(id, glimpse = false) {
   shown = id
   glimpsed = glimpse
   fit()
+  if (held) {
+    held.to = Math.min(held.to, T - H) // the page may be shorter than when the reader left it
+    paint.set(held.rows.subarray(0, 4 * W * (T - held.to)), 4 * W * held.to)
+  }
   compose()
   recoat()
   if (reduce.matches) {
@@ -131,10 +150,12 @@ export function show(id, glimpse = false) {
     spread = { x: view.xb + bounce.x * view.R, y: view.yb, from: 0, at: bounce.t, r: 0 }
     return
   }
-  const down = scrollY / cell
+  const down = held ? held.to : scrollY / cell
   const { x, y } = pointer ?? { x: view.xb, y: view.yb - down }
   spread = { x, y: y + down, from: glimpse ? Math.floor(down) : 0, at: t, r: 0 }
-  if (!glimpse) hop(t)
+  if (glimpse) return
+  if (held?.up) fall(t + 0.15, held.up)
+  else hop(t)
 }
 
 // When the opening drop is 95% over, in performance.now() time: the hero's text waits for it on the first
@@ -265,13 +286,16 @@ export function mountPainting(element) {
   frame = element
   canvas = element.firstElementChild
   ctx = canvas.getContext('2d')
-  // The page changed size (the window, the fonts, its words): a new width is painted afresh, a new length
-  // only where it's bare.
+  // The page changed size (the window, the fonts, its words): a new width is painted afresh, all at once, a
+  // new length only where it's bare.
   const resize = new ResizeObserver(() => {
     const [width, height] = [W, H]
     if (!view || !fit()) return
     compose()
-    if (width !== W || height !== H) recoat()
+    if (width !== W || height !== H) {
+      recoat()
+      spread = null
+    }
     if (!spread) fill(0)
     draw(performance.now() / 1000)
   })

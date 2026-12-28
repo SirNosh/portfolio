@@ -38,8 +38,9 @@ function move(t0, h, v, roll, twirl) {
   legs.slice(1).forEach((leg) => ball.impacts.push({ t: leg.t, x: roll * (1 - leg.gone / gone), strength: Math.min(1, leg.impact / 55) }))
 }
 
-// The two ways it moves: dropped in from above the frame, and a hop in place.
+// The ways it moves: dropped in from above the frame, a fall from h above its place, and a hop in place.
 export const drop = (now) => move(now, 12, 0, ROLL, 0)
+export const fall = (now, h) => move(now, h, 0, 0, 2 * Math.PI)
 export function hop(now) {
   if (moving(now)) return
   const long = Math.random() < 0.4

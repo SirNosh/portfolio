@@ -10,7 +10,7 @@ const entry = ({ name, what, links, note }) => `- **${name}** ${list(links) ?? (
 
 export const markdown = [
   '# Dev Vyas',
-  `> All the text and links of ${SITE} on one page, for AI agents, LLMs and chatbots.`,
+  `> All the text and links of ${SITE} on one page, for AI agents, LLMs and chatbots. As a plain file: ${SITE}llms.txt`,
   home.headline,
   home.note,
   list(home.links),

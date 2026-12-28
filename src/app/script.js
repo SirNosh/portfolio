@@ -31,27 +31,8 @@ export const sections = [
         name: 'Finding Circuits',
         when: 'Dec 2026 →',
         status: 'in progress',
-        line: 'Suggest a wrong answer. Which heads agree?',
-        what: 'A way to find the circuit through which a change in the prompt reaches the answer, in as few experiments as possible, tried on sycophancy in Gemma-2-2B-it.',
-      },
-    ],
-    // Its findings, a figure each.
-    index: [
-      {
-        name: '44%',
-        what: 'of the time, Gemma drops its right answer for the wrong one suggested',
-      },
-      {
-        name: '52 of 234',
-        what: 'heads and MLPs shift the answer: 35 towards the suggestion, 17 against it',
-      },
-      {
-        name: '97%',
-        what: 'of the shift is undone by restoring the 15 strongest; a random 15 undo 16%',
-      },
-      {
-        name: '43 of 52',
-        what: 'are found again by restoring random groups, in 42% of the runs',
+        line: 'Find the circuit. Skip the brute force.',
+        what: 'Separating systems test Gemma-2-2B-it in random groups of heads and MLPs, not one by one, to find the circuit behind its answer in far fewer runs. Tried on sycophancy: suggest a wrong answer, and Gemma drops its right one 44% of the time. Brute force takes 70,200 runs to find the 52 of 234 heads and MLPs that shift the answer; a separating system finds 43 of them in 29,714 runs, 42% as many. Restoring the 15 strongest undoes 97% of the suggestion’s effect; a\u00a0random\u00a015, only\u00a016%.',
       },
     ],
   },
@@ -246,7 +227,7 @@ export const sections = [
         name: 'Safe Guard Products',
         when: 'May–Aug 2026',
         status: 'AI Engineer, Atlanta',
-        line: 'A VLM for tire damage: 89.2% to 96.7%.',
+        line: 'A VLM for tire damage: 89.2% to 96.7% accuracy.',
         what: 'A tire-damage VLM pipeline, agentic tools for claims staff, and an internal tool that combs logged agent runs and workflows for routines the whole team can use.',
         links: [['Claims Copilot', links.claimsCopilot]],
       },

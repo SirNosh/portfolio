@@ -4,6 +4,7 @@ export const links = {
   gitFixer: 'https://github.com/SirNosh/git-fixer',
   bmad: 'https://github.com/SirNosh/bmad-ml',
   parallax: 'https://github.com/SirNosh/Parallax',
+  ignis: 'https://github.com/SirNosh/ignis',
   more: 'https://github.com/SirNosh/MoRE',
   moreDemo: 'https://more-ao1.pages.dev/',
   mobCode: 'https://github.com/SirNosh/MoB',

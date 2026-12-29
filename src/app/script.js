@@ -102,6 +102,14 @@ export const sections = [
         what: 'An edge-cloud desktop agent: a cloud model plans and checks for drift, while a local 4B vision model finds where to click.',
         links: [['Code', links.parallax]],
       },
+      {
+        name: 'Ignis',
+        when: 'Apr 2026',
+        status: 'built',
+        line: 'An old simulator learns plain\u00a0English.',
+        what: 'An agent that converts FireMapSim, a legacy wildfire simulator with a hard-to-use interface, into a tool non-technical people can use in natural language. Its custom harness and tools inject each burn plan into\u00a0the\u00a0page’s\u00a0DOM.',
+        links: [['Code', links.ignis]],
+      },
     ],
     index: [
       {

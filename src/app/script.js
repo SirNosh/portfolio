@@ -284,7 +284,7 @@ export const sections = [
         when: 'Mar 2025',
         status: 'built',
         line: 'Who pays for the oat milk?',
-        what: 'A web app that splits a grocery bill by who used what, tax included.',
+        what: 'A minimal Splitwise clone that splits bills by who used what, tax included, and adds up who owes whom across\u00a0all\u00a0of\u00a0them.',
         links: [['Site', links.splitthebill]],
       },
     ],
